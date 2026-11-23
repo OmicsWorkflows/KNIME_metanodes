@@ -2,7 +2,7 @@
 <component-metadata content-type="text/plain" xmlns="http://www.knime.org/core/node/workflow/metadata/v1.0">
     <author>knimeuser</author>
     <created>2026-04-07T13:14:13.384+02:00</created>
-    <last-modified>2026-04-07T13:49:20.817+02:00</last-modified>
+    <last-modified>2026-11-16T15:51:22.446+01:00</last-modified>
     <description>Node for the imputation of missing values in bottom-up MS-based quantitative proteomic data using R package imp4p.
 
 The node imputes the missing values under both missing not completely at random (MNAR) and missing completely at random (MCAR) assumptions. The imputed values are provided as new columns of input dataframe with the user-specified suffix. Additionally, user is provided on the second output a binary matrix, where 0 stands for non-imputed values, 1 for the values which were imputed. Rows, where all values were missing contain "?".
@@ -19,7 +19,7 @@ Python 3 (The Python consists of the following Python 3.6 License. Licence terms
 R (The R consists of the following GNU General Public Licences. Licence terms are available here: https://www.r-project.org/Licenses/)
 R library imp4p (The imp4p consists of the following General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3)
 
-The metanode was created in KNIME 5.9.0 running inside the docker image (https://hub.docker.com/r/cfprot/knime/), tag 5.9.0a.
+The metanode was created in KNIME 5.11.0 running inside the docker image (https://hub.docker.com/r/cfprot/knime/), tag 5.11.0a.
 
 =================
 

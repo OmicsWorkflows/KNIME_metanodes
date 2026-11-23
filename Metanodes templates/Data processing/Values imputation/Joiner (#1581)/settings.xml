@@ -21,7 +21,7 @@
         </config>
         <entry key="dataCellComparisonMode" type="xstring" value="STRICT"/>
         <entry key="includeMatchesInOutput" type="xboolean" value="true"/>
-        <entry key="includeLeftUnmatchedInOutput" type="xboolean" value="false"/>
+        <entry key="includeLeftUnmatchedInOutput" type="xboolean" value="true"/>
         <entry key="includeRightUnmatchedInOutput" type="xboolean" value="false"/>
         <config key="leftColumnSelectionConfigV2">
             <entry key="mode" type="xstring" value="MANUAL"/>

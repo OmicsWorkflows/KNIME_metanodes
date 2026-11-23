@@ -2,7 +2,7 @@
 <component-metadata content-type="text/plain" xmlns="http://www.knime.org/core/node/workflow/metadata/v1.0">
     <author>knimeuser</author>
     <created>2026-04-07T15:06:38.628+02:00</created>
-    <last-modified>2026-04-07T15:07:13.944+02:00</last-modified>
+    <last-modified>2026-11-16T15:09:48.610+01:00</last-modified>
     <description>A metanode for Uniform Manifold Approximation and Projection (UMAP) for dimensionality reduction. UMAP is performed using the umap R package (https://github.com/tkonopka/umap) version 0.2.8.0.
 
 It is possible to perform UMAP either on columns or rows. UMAP cannot be performed on data with missing values, all rows in case of UMAP on columns or column in case of UMAP on rows will be filtered out.
@@ -21,7 +21,7 @@ KNIME nodes (The KNIME nodes consists of the following GNU GPL 3.0 License. Lice
 Python 3 (The Python consists of the following Python 3 License. Licence terms are available here: https://docs.python.org/3/license.html) 
 R 4.2.0 (The R consists of the following GNU General Public Licences. Licence terms are available here: https://www.r-project.org/Licenses/) 
 
-The metanode was created in KNIME 5.9.0 running inside the docker image (https://hub.docker.com/r/cfprot/knime/), tag 5.9.0a 
+The metanode was created in KNIME 5.11.0 running inside the docker image (https://hub.docker.com/r/cfprot/knime/), tag 5.11.0a 
 
 ================= 
 
