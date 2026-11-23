@@ -55,62 +55,122 @@ Metanodes are made within docker container running KNIME accessible via VNC (htt
 
 #### KNIME extensions on top of the standard KNIME Analytics Platform installation
 
-- KNIME Python Integration
+- KNIME Expressions
+- KNIME Extension for Big Data File Formats
+- KNIME Image Processing
 - KNIME Interactive R Statistics Integration
+- KNIME Python 2 Integration (legacy)
+- KNIME Python Integration
+- KNIME Report Designer (BIRT)
+- KNIME Testing Framework UI
 - [OpenMS](http://www.openms.de/)
-    - The OpenMS consists of the following BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
+    - The OpenMS extension was released under the BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
 - [PIA](https://github.com/mpc-bioinformatics/pia)
-    - The PIA consists of the following BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
+    - The PIA extension was released under the BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
+- [Vernalis KNIME nodes](https://www.knime.com/book/vernalis-cheminformatics-nodes)
+    - The Vernalis extension was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.knime.com/sites/default/files/inline-images/gplv3.txt
 
 #### Python 3 packages (alphabetical order)
-- the follwoing list is not complete, mentions only selected packages without their dependencies etc.
+- the following list is not complete, mentions only selected packages without their dependencies etc.
 - please see the requirements.txt file for the given KNIME docker environment version for more details and concrete versions
 - [dash](https://github.com/plotly/dash)
-    - The dash-bio consists of the following MIT license. Licence terms are available here: https://github.com/plotly/dash/blob/master/LICENSE
+    - The dash package was released under the MIT license. Licence terms are available here: https://github.com/plotly/dash/blob/master/LICENSE
 - [dash-bio](https://github.com/plotly/dash-bio)
-    - The dash-bio consists of the following MIT license. Licence terms are available here: https://github.com/plotly/dash-bio/blob/master/LICENSE
+    - The dash-bio package was released under the MIT license. Licence terms are available here: https://github.com/plotly/dash-bio/blob/master/LICENSE
 - [matplotlib](https://matplotlib.org/)
-    - The matplotlib consists of the following Python Software Foundation License (BSD compatible). Licence terms are available here: https://matplotlib.org/users/license.html
+    - The matplotlib package was released under the Python Software Foundation License (BSD compatible). Licence terms are available here: https://matplotlib.org/users/license.html
 - [numpy](http://www.numpy.org/)
-    - The numpy consists of the following BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
+    - The numpy package was released under the BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
 - [pandas](https://pandas.pydata.org/)
-    - The pandas consists of the following BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
+    - The pandas package was released under the BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
 - [peptides](https://github.com/althonos/peptides.py)
-    - The peptides consists of the following GPL-3.0 license. Licence terms are available here: https://github.com/althonos/peptides.py/blob/main/COPYING
+    - The peptides package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://github.com/althonos/peptides.py/blob/main/COPYING
 - [scipy](https://www.scipy.org/)
-    - The scipy consists of the following BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
+    - The scipy package was released under the BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
 - [seaborn](https://seaborn.pydata.org/)
-    - The seaborn consists of the following BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
+    - The seaborn package was released under the BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
 - [statsmodels](https://www.statsmodels.org/stable/index.html)
-    - The statsmodels consists of the following BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
-
+    - The statsmodels package was released under the BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause
 
 #### R libraries (alphabetical order)
+- the following list is not complete, mentions only selected packages without their dependencies etc.
 
 - [Biobase](https://bioconductor.org/packages/release/bioc/html/Biobase.html)
-    - The Biobase consists of the following Artistic-2.0 license. Licence terms are available here: https://opensource.org/licenses/Artistic-2.0
+    - The Biobase package was released under the Artistic-2.0 license. Licence terms are available here: https://opensource.org/licenses/Artistic-2.0
+- [BiocManager](https://cran.r-project.org/web/packages/BiocManager/index.html)
+    - The BiocManager package was released under the Artistic-2.0 license. Licence terms are available here: https://opensource.org/licenses/Artistic-2.0
+- [class](https://cran.r-project.org/web/packages/class/index.html)
+    - The class package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+- [clusterProfiler](https://bioconductor.org/packages/release/bioc/html/clusterProfiler.html)
+    - The clusterProfiler package was released under the Artistic-2.0 license. Licence terms are available here: https://opensource.org/licenses/Artistic-2.0
+- [ComplexHeatmap](https://bioconductor.org/packages/release/bioc/html/ComplexHeatmap.html)
+    - The ComplexHeatmap package was released under the MIT license and License file. Licence terms are available here: https://cran.r-project.org/web/licenses/MIT and https://github.com/jokergoo/ComplexHeatmap/blob/master/LICENSE
+- [ComplexUpset](https://cran.r-project.org/web/packages/ComplexUpset/index.html)
+    - The ComplexHeatmap package was released under the MIT license and License file. Licence terms are available here: https://cran.r-project.org/web/licenses/MIT and https://cran.r-project.org/web/packages/ComplexUpset/LICENSE
+- [compositions](https://cran.r-project.org/web/packages/compositions/index.html)
+    - The compositions package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+- [corpcor](https://cran.r-project.org/web/packages/corpcor/index.html)
+    - The corpcor package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+- [DEqMS](https://bioconductor.org/packages/release/bioc/html/DEqMS.html)
+    - The DEqMS package was released under the LGPL license. Licence terms are available here: https://www.gnu.org/licenses/lgpl-3.0.html#license-text
+- [devtools](https://cran.r-project.org/web/packages/devtools/index.html)
+    - The devtools package was released under the MIT license. Licence terms are available here: https://cran.r-project.org/web/licenses/MIT and here: https://cran.r-project.org/web/packages/devtools/LICENSE
+- [factoextra](https://cran.r-project.org/web/packages/factoextra/index.html)
+    - The factoextra package was released under the General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2
+- [FactoMineR](https://cran.r-project.org/web/packages/FactoMineR/index.html)
+    - The FactoMineR package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+- [ggpubr](https://cran.r-project.org/web/packages/ggpubr/index.html)
+    - The ggpubr package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+- [gplots](https://cran.r-project.org/web/packages/gplots/index.html)
+    - The gplots package was released under the General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2
+- [gprofiler2](https://cran.r-project.org/web/packages/gprofiler2/index.html)
+    - The gprofiler2 package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+- [Hotelling](https://cran.r-project.org/web/packages/Hotelling/index.html)
+    - The Hotelling package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
 - [imp4p](https://cran.r-project.org/web/packages/imp4p/index.html)
-    - The imp4p consists of the following General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+    - The imp4p package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
 - [impute](http://www.bioconductor.org/packages/release/bioc/html/impute.html)
     - The impute consists of the following General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2
+- [iq](https://cran.r-project.org/web/packages/iq/index.html)
+    - The iq package was released under the BSD/3clause license. Licence terms are available here: https://opensource.org/licenses/BSD-3-Clause and here: https://cran.r-project.org/web/packages/iq/LICENSE
+- [lawstat](https://cran.r-project.org/web/packages/lawstat/index.html)
+    - The lawstat package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
 - [limma](https://bioconductor.org/packages/release/bioc/html/limma.html)
-    - The limma consists of the following General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2
+    - The limma package was released under the General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2
+- [limpa](https://www.bioconductor.org/packages/release/bioc/html/limpa.html)
+    - The limpa package was released under the General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2
 - [Peptides](https://cran.r-project.org/web/packages/Peptides/index.html)
-    - The Peptides consists of the following General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2
+    - The Peptides package consists of the General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2
 - [pcaMethods](https://www.bioconductor.org/packages/release/bioc/html/pcaMethods.html)
-    - The pcaMethods consists of the following General Public License (GPL), version 3 (or higher) license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+    - The pcaMethods package was released under the General Public License (GPL), version 3 (or higher) license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
 - [plotly](https://cran.r-project.org/web/packages/plotly/index.html)
-    - The plotly consists of the following MIT license and License file. Licence terms are available here: https://cran.r-project.org/web/licenses/MIT and https://cran.r-project.org/web/packages/plotly/LICENSE
+    - The plotly package was released under the MIT license and License file. Licence terms are available here: https://cran.r-project.org/web/licenses/MIT and https://cran.r-project.org/web/packages/plotly/LICENSE
 - [preprocessCore](https://www.bioconductor.org/packages/release/bioc/html/preprocessCore.html)
-    - The preprocessCore consists of the following GNU Library General Public (LGPL) License, version 2 (or higher) license. Licence terms are available here: https://www.r-project.org/Licenses/LGPL-2
+    - The preprocessCore package was released under the the GNU Library General Public (LGPL) License, version 2 (or higher) license. Licence terms are available here: https://www.r-project.org/Licenses/LGPL-2
 - [proDA](https://const-ae.github.io/proDA/)
-    - The proDA consists of the following GPL-3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+    - The proDA package was released under the GPL-3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+- [pvca](https://bioconductor.org/packages/release/bioc/html/pvca.html)
+    - The pvca package was released under the LGPL license. Licence terms are available here: https://www.gnu.org/licenses/lgpl-3.0.html#license-text
+- [robCompositions](https://cran.r-project.org/web/packages/robCompositions/index.html)
+    - The robCompositions package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+- [rrcovNA](https://cran.r-project.org/web/packages/rrcovNA/index.html)
+    - The rrcovNA package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
 - [Rserve](https://cran.r-project.org/web/packages/Rserve/index.html)
-    - The Rserve consists of the following General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2
+    - The Rserve package was released under the General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2
+- [shiny](https://cran.r-project.org/web/packages/shiny/index.html)
+    - The shiny package was released under the MIT license and License file. Licence terms are available here: https://cran.r-project.org/web/licenses/MIT and https://cran.r-project.org/web/packages/shiny/LICENSE 
+- [sROC](https://cran.r-project.org/web/packages/sROC/index.html)
+    - Using archived version. The sva package was released under the General Public License (GPL), version 3 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-3
+- [sva](https://bioconductor.org/packages/release/bioc/html/sva.html)
+    - The sva package was released under the Artistic-2.0 license. Licence terms are available here: https://opensource.org/licenses/Artistic-2.0
+- [tidyverse](https://cran.r-project.org/web/packages/tidyverse/index.html)
+    - The tidyverse package was released under the MIT license and License file. Licence terms are available here: https://cran.r-project.org/web/licenses/MIT and https://cran.r-project.org/web/packages/tidyverse/LICENSE
+- [umap](https://cran.r-project.org/web/packages/umap/index.html)
+    - The tidyverse package was released under the MIT license and License file. Licence terms are available here: https://cran.r-project.org/web/licenses/MIT and https://cran.r-project.org/web/packages/umap/LICENSE
 - [UpSetR](https://cran.r-project.org/web/packages/UpSetR/index.html)
-    - UpSet application (https://caleydo.org/tools/upset/) (The UpSet application consist of the following MIT license. Licence terms are available here: https://github.com/VCG/upset/blob/master/LICENSE)
+    - UpSet application (https://caleydo.org/tools/upset/) (The UpSet application was released under the MIT license. Licence terms are available here: https://github.com/VCG/upset/blob/master/LICENSE)
 - [vsn](https://bioconductor.org/packages/release/bioc/html/vsn.html)
-    - The vsn consists of the following Artistic-2.0 license. Licence terms are available here: https://opensource.org/licenses/Artistic-2.0
+    - The vsn package was released under the Artistic-2.0 license. Licence terms are available here: https://opensource.org/licenses/Artistic-2.0
 
 #### Other applications
 
@@ -118,12 +178,16 @@ Metanodes are made within docker container running KNIME accessible via VNC (htt
   - Selected API of the Reactome pathway database, for more details see documentation of individual metanodes
   - The Reactome API consists of the two Creative Commons licenses: Creative Commons Public Domain (CC0) License and Creative Commons Attribution 4.0 International (CC BY 4.0) License. Licence terms are available here: https://reactome.org/license
 
+- [STRING API](https://string-db.org/help/api/)
+    - Selected API of the STRING database are utilized
+    - All data and download files in STRING are freely available under the Creative Commons Attribution 4.0 (CC BY 4.0) license. License terms are available here: http://creativecommons.org/licenses/by/4.0/
+
 - [UpSet](http://vcg.github.io/upset/about/)
   - Local copy of the project is under the Applications subfolder.
   - The UpSet application consists of the following MIT license. Licence terms are available here: https://github.com/VCG/upset/blob/master/LICENSE
 
 - [UniProt API](https://www.uniprot.org/help/api)
-  - selected API of the UniProt knowledge database are utilized
+  - Selected API of the UniProt knowledge database are utilized
   - The UniProt API consists of the following Creative Commons Attribution (CC BY 4.0) License. Licence terms are available here: http://creativecommons.org/licenses/by/4.0/
 
 
