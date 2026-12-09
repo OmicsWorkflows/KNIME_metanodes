@@ -12,7 +12,7 @@
         <entry key="hideInDialog" type="xboolean" value="false"/>
         <entry key="parameterName" type="xstring" value="thresholds"/>
         <entry key="label" type="xstring" value="Threshold(s) for exclusion"/>
-        <entry key="description" type="xstring" value="Set threshold(s); use &quot;sample1: threshold1, sample2: threshold2&quot; format for separate thresholds for individual samples or single number for one threshold for all samples"/>
+        <entry key="description" type="xstring" value="Set threshold(s); use &quot;sample1: threshold1, sample2: threshold2&quot; format for separate thresholds for individual samples or single number for one threshold for all samples.%%00010%%00010If no technical replicate information is provided, individual measurements are considered independent biological replicates for filtering purposes.%%00010%%00010If technical replicates are specified, the filtering is based on the number of independently quantified biological samples rather than the number of individual measurements. A biological sample is considered quantified if at least one of its technical replicates is quantified, regardless of the total number of its technical replicates."/>
         <entry key="required" type="xboolean" value="true"/>
         <entry key="flowVariableName" type="xstring" value="thresholds"/>
         <entry key="regex" type="xstring" value=""/>
