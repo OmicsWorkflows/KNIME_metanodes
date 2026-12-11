@@ -1,0 +1,135 @@
+"""KNIME normalization QC export and offline comparison report, v0.2.
+Requires numpy, pandas, scipy and plotly (no new R dependencies).
+"""
+import json
+import hashlib
+import os
+from pathlib import Path
+from urllib.parse import quote
+import numpy as np
+import pandas as pd
+from normalization_report_core import capture, clean, split, METHODS, PLOTS
+
+
+def write_json(path, obj):
+    path = Path(path)
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(clean(obj), allow_nan=False, ensure_ascii=False), encoding='utf-8')
+    tmp.replace(path)
+
+
+def capture_dataset(df, flow_variables, export_matrix=True):
+    """Call once per dataset/method, BEFORE the all-sample plotting metanode.
+    df must contain only quantitative columns; zero is valid on log scale.
+    All configured subsets are derived by name, without duplicate matrix files.
+    """
+    fv = dict(flow_variables)
+    root = Path(str(fv['path']))
+    records = root / '.report_records'
+    records.mkdir(parents=True, exist_ok=True)
+    samples = [str(x) for x in df.columns]
+    if not samples or len(set(samples)) != len(samples):
+        raise ValueError('Empty or duplicate sample columns')
+    selected = split(fv.get('sample_list', fv.get('column_selection', '')))
+    if len(set(selected)) != len(selected) or set(selected) != set(samples):
+        raise ValueError('Selected samples do not match quantitative columns: '+str(sorted(set(selected)^set(samples))))
+    design = split(fv.get('design', ''))
+    subset_enabled = str(fv.get('subset_bool', False)).lower() in ('true','1')
+    warnings = []
+    if len(design) != len(selected):
+        if subset_enabled:
+            raise ValueError('Subset analysis requires one group label per selected sample')
+        if design:
+            warnings.append('Design length does not match sample selection; group diagnostics omitted.')
+        design = []
+        fv['design'] = ''
+    mapping = dict(zip(selected, design))
+    # Standardize the report order; original KNIME output is NOT modified.
+    df = df.loc[:, selected].apply(pd.to_numeric, errors='raise')
+    fv['sample_list'] = ','.join(selected)
+    dataset = str(fv['data_name_file'])
+    method = int(fv['current_method'])
+    if method not in METHODS:
+        raise ValueError('Unsupported normalization method: '+str(method))
+    identity = [dataset, str(fv.get('prefix','')), str(fv.get('suffix','')), str(fv.get('data_name_graphsubtitle',''))]
+    key = hashlib.sha256(json.dumps([dataset,method]).encode()).hexdigest()[:20]
+    marker = records / ('identity_'+key+'.meta')
+    if marker.exists() and json.loads(marker.read_text(encoding='utf-8')) != identity:
+        raise ValueError('Dataset file names must be unique across input definitions: '+dataset)
+    write_json(marker, identity)
+    a = df.to_numpy(dtype=np.float64, copy=True)
+    a[~np.isfinite(a)] = np.nan
+    matrix_rel = None
+    if export_matrix:
+        folder = root / 'matrices'; folder.mkdir(exist_ok=True)
+        matrix = folder / (key+'.npz')
+        temp = folder / (key+'.tmp.npz')
+        # Unicode arrays, no Python-object pickles. Row keys may be KNIME-generated.
+        np.savez_compressed(temp, values=a, samples=np.asarray(selected,dtype=str),
+                            row_keys=np.asarray(df.index.astype(str),dtype=str))
+        temp.replace(matrix)
+        matrix_rel = 'matrices/'+matrix.name
+    scopes = [('all-samples', selected, '')]
+    if subset_enabled:
+        seen = {'all-samples'}
+        for spec in split(fv.get('subset_list','')):
+            gs = [g.strip() for g in spec.split('+')]
+            if not all(gs) or len(set(gs)) != len(gs) or not set(gs).issubset(set(design)):
+                raise ValueError('Unknown or repeated group in subset: '+spec)
+            scope = spec.replace(' ','').replace('+','-')  # exact #1752 naming
+            if scope in seen:
+                raise ValueError('Duplicate or colliding subset filename: '+scope)
+            seen.add(scope)
+            cols = [s for g in gs for s in selected if mapping[s]==g]
+            scopes.append((scope, cols, spec))
+    for scope, cols, spec in scopes:
+        local = dict(fv)
+        local['subset_filename'] = scope
+        local['subset_subtitle'] = spec
+        local['design_subset'] = ','.join(mapping[s] for s in cols) if design else ''
+        data = df.loc[:, cols]
+        dest = capture(data, local, records, subset=scope, zero_is_missing=False)
+        r = json.loads(dest.read_text(encoding='utf-8'))
+        r['schema_version'] = 2
+        r['matrix'] = matrix_rel
+        r['warnings'] = warnings
+        r['settings']['report_matrix_export'] = export_matrix
+        r['settings']['report_scale'] = 'log-scale assumed; method-specific units may differ'
+        r['settings']['report_row_keys'] = 'KNIME row keys; feature identity not guaranteed across matrices'
+        # Precompute standard Tukey box statistics; no individual values in HTML.
+        boxes=[]
+        for s in cols:
+            v = data[s].to_numpy(dtype=float); v=v[np.isfinite(v)]
+            if not len(v): continue
+            q1,med,q3=np.percentile(v,[25,50,75]); iqr=q3-q1
+            boxes.append(dict(sample=s, q1=q1, median=med, q3=q3,
+                              lower=v[v>=q1-1.5*iqr].min(),upper=v[v<=q3+1.5*iqr].max(),n=len(v)))
+        r['boxes']=boxes
+        # All effective flow variables, limited to non-sensitive reporting settings.
+        # Existing core captures the known plotting settings; supplement known variables.
+        for k in ('graph_subtitle','graph_subtitle_subset','current_data_selection','methods_no','counting_loop'):
+            if k in local:r['settings'][k]=clean(local[k])
+        write_json(dest,r)
+    return len(scopes)
+
+
+def build_comparison_report(output_dir):
+    """Run after ALL existing loop ends. No network or browser server required."""
+    from plotly.offline import get_plotlyjs
+    root=Path(output_dir)
+    records=[json.loads(p.read_text(encoding='utf-8')) for p in (root/'.report_records').glob('*.json')]
+    if not records: raise ValueError('No report records found in '+str(root))
+    records.sort(key=lambda r:(r['subset']!='all-samples',r['subset'],r['dataset'],r['method']))
+    for r in records:
+        for f in r['figures']:
+            p=Path(f.pop('path'))
+            f['exists']=p.is_file()
+            f['url']=quote(os.path.relpath(p,root),safe='/')
+        r['completeness_input']=r['n_valid']/(r['n_input']*r['n_samples']) if r['n_input'] and r['n_samples'] else None
+    # Escape script delimiters even if user-defined names contain HTML.
+    payload=json.dumps(records,ensure_ascii=True,allow_nan=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
+    template=Path(__file__).with_name('report_template.html').read_text(encoding='utf-8')
+    html=template.replace('/*__PLOTLY__*/',get_plotlyjs(),1).replace('__REPORT_DATA__',payload,1)
+    out=root/'normalization_report.html'; temp=root/'normalization_report.tmp'
+    temp.write_text(html,encoding='utf-8'); temp.replace(out)
+    return out
