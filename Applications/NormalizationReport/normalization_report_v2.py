@@ -3,7 +3,6 @@ Requires numpy, pandas, scipy and plotly (no new R dependencies).
 """
 import json
 import hashlib
-import os
 from pathlib import Path
 from urllib.parse import quote
 import numpy as np
@@ -113,6 +112,51 @@ def capture_dataset(df, flow_variables, export_matrix=True):
     return len(scopes)
 
 
+# Exact naming convention in KNIME Python Edit Variable #1719.
+NORMALIZATION_SUFFIXES = {0: '', 1: ' + median-norm', 2: ' + quantile-norm',
+                          3: ' + loessf-norm', 4: ' + vsn-norm'}
+
+
+def resolve_figures(root, record):
+    """Resolve existing PNGs at assembly time, including old capture records.
+    Prefer exact KNIME names; never fuzzy-match a different method or subset.
+    Look in the current run directory, so moving a run folder is supported.
+    """
+    settings = record.get('settings', {})
+    dataset = str(record['dataset'])
+    method = int(record['method'])
+    scope = record['subset']
+    prefix = str(settings.get('all_prefix', ''))
+    suffix = str(settings.get('all_suffix', ''))
+    registered = {f['label']: f for f in record.get('figures', [])}
+    selection = split(settings.get('graphs' if scope == 'all-samples' else 'subset_graphs', ''))
+    def filename(plot, method_id):
+        return prefix + scope + '_' + plot + '_' + dataset + NORMALIZATION_SUFFIXES[method_id] + suffix + '.png'
+    results = []
+    for label, plot in PLOTS.items():
+        expected = filename(plot, method)
+        canonical = root / expected
+        f = registered.get(label, {})
+        recorded = Path(f['path']).name if f.get('path') else None
+        # A stale flow variable can refer to an explicitly different method.
+        wrong_method = {filename(plot, j) for j in NORMALIZATION_SUFFIXES if j != method}
+        candidates = [canonical]
+        if recorded and recorded != expected and recorded not in wrong_method:
+            candidates.append(root / recorded)
+        # Include exact existing figures even when the selection was not serialized.
+        found = next((p for p in candidates if p.is_file()), None)
+        if found is None and label not in registered and label not in selection:
+            continue
+        p = found if found is not None else canonical
+        results.append(dict(label=label, exists=found is not None,
+                            url=quote(p.relative_to(root).as_posix(), safe='/'),
+                            filename=p.name, expected=expected,
+                            checked=[x.name for x in candidates],
+                            recorded=recorded,
+                            resolution=('exact' if p == canonical else 'recorded') if found is not None else 'missing'))
+    return results
+
+
 def build_comparison_report(output_dir):
     """Run after ALL existing loop ends. No network or browser server required."""
     from plotly.offline import get_plotlyjs
@@ -121,10 +165,7 @@ def build_comparison_report(output_dir):
     if not records: raise ValueError('No report records found in '+str(root))
     records.sort(key=lambda r:(r['subset']!='all-samples',r['subset'],r['dataset'],r['method']))
     for r in records:
-        for f in r['figures']:
-            p=Path(f.pop('path'))
-            f['exists']=p.is_file()
-            f['url']=quote(os.path.relpath(p,root),safe='/')
+        r['figures'] = resolve_figures(root, r)
         r['completeness_input']=r['n_valid']/(r['n_input']*r['n_samples']) if r['n_input'] and r['n_samples'] else None
     # Escape script delimiters even if user-defined names contain HTML.
     payload=json.dumps(records,ensure_ascii=True,allow_nan=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
