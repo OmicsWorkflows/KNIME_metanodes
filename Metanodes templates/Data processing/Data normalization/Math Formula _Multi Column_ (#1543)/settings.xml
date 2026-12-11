@@ -6,39 +6,59 @@
         <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
     </config>
     <config key="model">
-        <entry key="expression" type="xstring" value="2 ^ $$CURRENT_COLUMN$$"/>
-        <entry key="replaced_column" type="xstring" value="_suffix"/>
         <entry key="append_column" type="xboolean" value="true"/>
+        <entry key="replaced_column" type="xstring" value=""/>
+        <entry key="expression" type="xstring" value="2 ^ $$CURRENT_COLUMN$$"/>
         <entry key="convert_to_int" type="xboolean" value="false"/>
         <config key="column_selection">
-            <entry key="filter-type" type="xstring" value="STANDARD"/>
+            <entry key="filter-type" type="xstring" value="name_pattern"/>
             <config key="included_names">
-                <entry key="array-size" type="xint" value="6"/>
-                <entry key="0" type="xstring" value="PG.Quantity+1_1_log2"/>
-                <entry key="1" type="xstring" value="PG.Quantity+1_2_log2"/>
-                <entry key="2" type="xstring" value="PG.Quantity+1_3_log2"/>
-                <entry key="3" type="xstring" value="PG.Quantity+2_1_log2"/>
-                <entry key="4" type="xstring" value="PG.Quantity+2_2_log2"/>
-                <entry key="5" type="xstring" value="PG.Quantity+2_3_log2"/>
+                <entry key="array-size" type="xint" value="26"/>
+                <entry key="0" type="xstring" value="Precursor.Normalised_log2_norm_001_C_median"/>
+                <entry key="1" type="xstring" value="Precursor.Normalised_log2_norm_002_C_median"/>
+                <entry key="2" type="xstring" value="Precursor.Normalised_log2_norm_003_C_median"/>
+                <entry key="3" type="xstring" value="Precursor.Normalised_log2_norm_004_C_median"/>
+                <entry key="4" type="xstring" value="Precursor.Normalised_log2_norm_005_C_median"/>
+                <entry key="5" type="xstring" value="Precursor.Normalised_log2_norm_006_C_median"/>
+                <entry key="6" type="xstring" value="Precursor.Normalised_log2_norm_007_C_median"/>
+                <entry key="7" type="xstring" value="Precursor.Normalised_log2_norm_008_C_median"/>
+                <entry key="8" type="xstring" value="Precursor.Normalised_log2_norm_009_C_median"/>
+                <entry key="9" type="xstring" value="Precursor.Normalised_log2_norm_010_C_median"/>
+                <entry key="10" type="xstring" value="Precursor.Normalised_log2_norm_011_C_median"/>
+                <entry key="11" type="xstring" value="Precursor.Normalised_log2_norm_012_C_median"/>
+                <entry key="12" type="xstring" value="Precursor.Normalised_log2_norm_013_C_median"/>
+                <entry key="13" type="xstring" value="Precursor.Normalised_log2_norm_014_PD_median"/>
+                <entry key="14" type="xstring" value="Precursor.Normalised_log2_norm_015_PD_median"/>
+                <entry key="15" type="xstring" value="Precursor.Normalised_log2_norm_016_PD_median"/>
+                <entry key="16" type="xstring" value="Precursor.Normalised_log2_norm_017_PD_median"/>
+                <entry key="17" type="xstring" value="Precursor.Normalised_log2_norm_018_PD_median"/>
+                <entry key="18" type="xstring" value="Precursor.Normalised_log2_norm_019_PD_median"/>
+                <entry key="19" type="xstring" value="Precursor.Normalised_log2_norm_020_PD_median"/>
+                <entry key="20" type="xstring" value="Precursor.Normalised_log2_norm_021_PD_median"/>
+                <entry key="21" type="xstring" value="Precursor.Normalised_log2_norm_022_PD_median"/>
+                <entry key="22" type="xstring" value="Precursor.Normalised_log2_norm_023_PD_median"/>
+                <entry key="23" type="xstring" value="Precursor.Normalised_log2_norm_024_PD_median"/>
+                <entry key="24" type="xstring" value="Precursor.Normalised_log2_norm_025_PD_median"/>
+                <entry key="25" type="xstring" value="Precursor.Normalised_log2_norm_026_PD_median"/>
             </config>
             <config key="excluded_names">
                 <entry key="array-size" type="xint" value="0"/>
             </config>
             <entry key="enforce_option" type="xstring" value="EnforceExclusion"/>
             <config key="name_pattern">
-                <entry key="pattern" type="xstring" value=""/>
+                <entry key="pattern" type="xstring" value="*"/>
                 <entry key="type" type="xstring" value="Wildcard"/>
                 <entry key="caseSensitive" type="xboolean" value="true"/>
                 <entry key="excludeMatching" type="xboolean" value="false"/>
             </config>
             <config key="datatype">
                 <config key="typelist">
+                    <entry key="org.knime.core.data.DoubleValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.BooleanValue" type="xboolean" value="false"/>
                     <entry key="org.knime.core.data.IntValue" type="xboolean" value="false"/>
                     <entry key="org.knime.core.data.LongValue" type="xboolean" value="false"/>
-                    <entry key="org.knime.core.data.date.DateAndTimeValue" type="xboolean" value="false"/>
-                    <entry key="org.knime.core.data.BooleanValue" type="xboolean" value="false"/>
-                    <entry key="org.knime.core.data.DoubleValue" type="xboolean" value="false"/>
                     <entry key="org.knime.core.data.StringValue" type="xboolean" value="false"/>
+                    <entry key="org.knime.core.data.date.DateAndTimeValue" type="xboolean" value="false"/>
                 </config>
             </config>
         </config>

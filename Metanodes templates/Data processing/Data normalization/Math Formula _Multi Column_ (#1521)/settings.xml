@@ -6,9 +6,9 @@
         <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
     </config>
     <config key="model">
-        <entry key="expression" type="xstring" value="$${Ddelog_base_num}$$ ^ $$CURRENT_COLUMN$$"/>
-        <entry key="replaced_column" type="xstring" value="_delog"/>
         <entry key="append_column" type="xboolean" value="false"/>
+        <entry key="replaced_column" type="xstring" value="_delog"/>
+        <entry key="expression" type="xstring" value="$${Ddelog_base_num}$$ ^ $$CURRENT_COLUMN$$"/>
         <entry key="convert_to_int" type="xboolean" value="false"/>
         <config key="column_selection">
             <entry key="filter-type" type="xstring" value="name_pattern"/>
@@ -17,17 +17,37 @@
                 <entry key="0" type="xstring" value="Number of proteins"/>
             </config>
             <config key="excluded_names">
-                <entry key="array-size" type="xint" value="6"/>
-                <entry key="0" type="xstring" value="PG.Quantity+MBT_300_2_log2_norm"/>
-                <entry key="1" type="xstring" value="PG.Quantity+MBT_600_1_log2_norm"/>
-                <entry key="2" type="xstring" value="PG.Quantity+MBT_600_2_log2_norm"/>
-                <entry key="3" type="xstring" value="PG.Quantity+MBT_150_1_log2_norm"/>
-                <entry key="4" type="xstring" value="PG.Quantity+MBT_150_2_log2_norm"/>
-                <entry key="5" type="xstring" value="PG.Quantity+MBT_300_1_log2_norm"/>
+                <entry key="array-size" type="xint" value="26"/>
+                <entry key="0" type="xstring" value="Precursor.Normalised_log2_norm_001_C_median_norm"/>
+                <entry key="1" type="xstring" value="Precursor.Normalised_log2_norm_002_C_median_norm"/>
+                <entry key="2" type="xstring" value="Precursor.Normalised_log2_norm_003_C_median_norm"/>
+                <entry key="3" type="xstring" value="Precursor.Normalised_log2_norm_004_C_median_norm"/>
+                <entry key="4" type="xstring" value="Precursor.Normalised_log2_norm_005_C_median_norm"/>
+                <entry key="5" type="xstring" value="Precursor.Normalised_log2_norm_006_C_median_norm"/>
+                <entry key="6" type="xstring" value="Precursor.Normalised_log2_norm_007_C_median_norm"/>
+                <entry key="7" type="xstring" value="Precursor.Normalised_log2_norm_008_C_median_norm"/>
+                <entry key="8" type="xstring" value="Precursor.Normalised_log2_norm_009_C_median_norm"/>
+                <entry key="9" type="xstring" value="Precursor.Normalised_log2_norm_010_C_median_norm"/>
+                <entry key="10" type="xstring" value="Precursor.Normalised_log2_norm_011_C_median_norm"/>
+                <entry key="11" type="xstring" value="Precursor.Normalised_log2_norm_012_C_median_norm"/>
+                <entry key="12" type="xstring" value="Precursor.Normalised_log2_norm_013_C_median_norm"/>
+                <entry key="13" type="xstring" value="Precursor.Normalised_log2_norm_014_PD_median_norm"/>
+                <entry key="14" type="xstring" value="Precursor.Normalised_log2_norm_015_PD_median_norm"/>
+                <entry key="15" type="xstring" value="Precursor.Normalised_log2_norm_016_PD_median_norm"/>
+                <entry key="16" type="xstring" value="Precursor.Normalised_log2_norm_017_PD_median_norm"/>
+                <entry key="17" type="xstring" value="Precursor.Normalised_log2_norm_018_PD_median_norm"/>
+                <entry key="18" type="xstring" value="Precursor.Normalised_log2_norm_019_PD_median_norm"/>
+                <entry key="19" type="xstring" value="Precursor.Normalised_log2_norm_020_PD_median_norm"/>
+                <entry key="20" type="xstring" value="Precursor.Normalised_log2_norm_021_PD_median_norm"/>
+                <entry key="21" type="xstring" value="Precursor.Normalised_log2_norm_022_PD_median_norm"/>
+                <entry key="22" type="xstring" value="Precursor.Normalised_log2_norm_023_PD_median_norm"/>
+                <entry key="23" type="xstring" value="Precursor.Normalised_log2_norm_024_PD_median_norm"/>
+                <entry key="24" type="xstring" value="Precursor.Normalised_log2_norm_025_PD_median_norm"/>
+                <entry key="25" type="xstring" value="Precursor.Normalised_log2_norm_026_PD_median_norm"/>
             </config>
             <entry key="enforce_option" type="xstring" value="EnforceInclusion"/>
             <config key="name_pattern">
-                <entry key="pattern" type="xstring" value="*_log2*"/>
+                <entry key="pattern" type="xstring" value="*"/>
                 <entry key="type" type="xstring" value="Wildcard"/>
                 <entry key="caseSensitive" type="xboolean" value="true"/>
                 <entry key="excludeMatching" type="xboolean" value="false"/>
@@ -45,7 +65,7 @@
         </config>
     </config>
     <config key="nodeAnnotation">
-        <entry key="text" type="xstring" value="log2 back %%00010transformation"/>
+        <entry key="text" type="xstring" value="logX back %%00010transformation"/>
         <entry key="bgcolor" type="xint" value="16777215"/>
         <entry key="x-coordinate" type="xint" value="1590"/>
         <entry key="y-coordinate" type="xint" value="359"/>
