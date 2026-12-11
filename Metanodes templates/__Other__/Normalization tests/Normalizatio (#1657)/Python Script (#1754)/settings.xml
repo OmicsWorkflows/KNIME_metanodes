@@ -6,7 +6,7 @@
         <entry key="memory_policy" type="xstring" value="CacheSmallInMemory"/>
     </config>
     <config key="model">
-        <entry key="script" type="xstring" value="%%00010import knime.scripting.io as knio%%00010import sys%%00010%%00010sys.path.insert(%%00010    0,%%00010    '/home/knimeuser/knime-workspace/gitfolders/KNIME_metanodes/Applications/NormalizationReport/'%%00010)%%00010%%00010from normalization_report_v2 import build_comparison_report%%00010%%00010output_dir = knio.flow_variables['path']%%00010%%00010report = build_comparison_report(%%00010    output_dir%%00010)%%00010%%00010knio.flow_variables['normalization_report_path'] = str(%%00010    report%%00010)%%00010%%00010print('Normalization report created:')%%00010print(report)%%00010%%00010knio.output_tables[0] = knio.input_tables[0]%%00010"/>
+        <entry key="script" type="xstring" value="%%00010import knime.scripting.io as knio%%00010import sys%%00010import pandas as pd%%00010%%00010sys.path.insert(%%00010    0,%%00010    '/home/knimeuser/knime-workspace/gitfolders/KNIME_metanodes/Applications/NormalizationReport/'%%00010)%%00010%%00010from normalization_report_v2 import build_comparison_report%%00010%%00010output_dir = knio.flow_variables['path']%%00010%%00010report = build_comparison_report(output_dir)%%00010%%00010print('Normalization report created:')%%00010print(report)%%00010%%00010summary = pd.DataFrame({%%00010    'Status': ['Completed'],%%00010    'Report': [str(report)]%%00010})%%00010%%00010knio.output_tables[0] = knio.Table.from_pandas(summary)"/>
         <entry key="python3_command" type="xstring" value=""/>
     </config>
     <config key="nodeAnnotation">
