@@ -1,12 +1,15 @@
-"""KNIME normalization QC export and offline comparison report, v0.2.
+"""KNIME normalization QC export and offline comparison report, v0.3.
 Requires numpy, pandas, scipy and plotly (no new R dependencies).
 """
 import json
 import hashlib
+import base64
+import warnings
 from pathlib import Path
 from urllib.parse import quote
 import numpy as np
 import pandas as pd
+from normalization_report_extra import enrich
 from normalization_report_core import capture, clean, split, METHODS, PLOTS
 
 
@@ -59,6 +62,7 @@ def capture_dataset(df, flow_variables, export_matrix=True):
     a = df.to_numpy(dtype=np.float64, copy=True)
     a[~np.isfinite(a)] = np.nan
     matrix_rel = None
+    matrix_sha256 = None
     if export_matrix:
         folder = root / 'matrices'; folder.mkdir(exist_ok=True)
         matrix = folder / (key+'.npz')
@@ -68,6 +72,11 @@ def capture_dataset(df, flow_variables, export_matrix=True):
                             row_keys=np.asarray(df.index.astype(str),dtype=str))
         temp.replace(matrix)
         matrix_rel = 'matrices/'+matrix.name
+        h = hashlib.sha256()
+        with matrix.open('rb') as handle:
+            for block in iter(lambda: handle.read(1024 * 1024), b''):
+                h.update(block)
+        matrix_sha256 = h.hexdigest()
     scopes = [('all-samples', selected, '')]
     if subset_enabled:
         seen = {'all-samples'}
@@ -91,6 +100,7 @@ def capture_dataset(df, flow_variables, export_matrix=True):
         r = json.loads(dest.read_text(encoding='utf-8'))
         r['schema_version'] = 2
         r['matrix'] = matrix_rel
+        r['matrix_sha256'] = matrix_sha256
         r['warnings'] = warnings
         r['settings']['report_matrix_export'] = export_matrix
         r['settings']['report_scale'] = 'log-scale assumed; method-specific units may differ'
@@ -108,6 +118,7 @@ def capture_dataset(df, flow_variables, export_matrix=True):
         # Existing core captures the known plotting settings; supplement known variables.
         for k in ('graph_subtitle','graph_subtitle_subset','current_data_selection','methods_no','counting_loop'):
             if k in local:r['settings'][k]=clean(local[k])
+        enrich(r, data)
         write_json(dest,r)
     return len(scopes)
 
@@ -157,7 +168,56 @@ def resolve_figures(root, record):
     return results
 
 
-def build_comparison_report(output_dir):
+def prepare_matrix_loaders(root, records, enabled=True):
+    """Create lazy, offline-compatible classic JS wrappers of existing NPZs.
+    These contain compressed bytes only; they are not embedded in the HTML.
+    One wrapper per matrix/checksum, reused across subsets and report rebuilds.
+    """
+    seen = {}
+    for r in records:
+        r.pop('matrix_loader', None)
+        rel = r.get('matrix')
+        digest = r.get('matrix_sha256')
+        if not enabled or not rel or not digest:
+            continue
+        key = (rel, digest)
+        if key not in seen:
+            seen[key] = None
+            src = root / rel
+            if not src.is_file():
+                continue
+            if src.resolve().parent != (root / 'matrices').resolve():
+                raise ValueError('Unexpected matrix path: ' + str(rel))
+            if len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest):
+                raise ValueError('Invalid matrix checksum')
+            dest = src.with_name(src.stem + '.' + digest + '.npz.js')
+            if not dest.is_file():
+                tmp = dest.with_suffix('.tmp')
+                h = hashlib.sha256()
+                try:
+                    with src.open('rb') as f, tmp.open('w', encoding='ascii') as out:
+                        out.write('window.__normalizationMatrixRegister(' + json.dumps(digest) + ',[\n')
+                        first = True
+                        for block in iter(lambda: f.read(3 * 256 * 1024), b''):
+                            h.update(block)
+                            if not first:
+                                out.write(',\n')
+                            first = False
+                            out.write('"' + base64.b64encode(block).decode('ascii') + '"')
+                        out.write('\n]);\n')
+                    if h.hexdigest() != digest:
+                        warnings.warn('Matrix differs from captured checksum: ' + str(src))
+                        continue
+                    tmp.replace(dest)
+                finally:
+                    if tmp.exists():
+                        tmp.unlink()
+            seen[key] = quote(dest.relative_to(root).as_posix(), safe='/')
+        if seen[key]:
+            r['matrix_loader'] = seen[key]
+
+
+def build_comparison_report(output_dir, prepare_browser_matrices=True):
     """Run after ALL existing loop ends. No network or browser server required."""
     from plotly.offline import get_plotlyjs
     root=Path(output_dir)
@@ -167,6 +227,7 @@ def build_comparison_report(output_dir):
     for r in records:
         r['figures'] = resolve_figures(root, r)
         r['completeness_input']=r['n_valid']/(r['n_input']*r['n_samples']) if r['n_input'] and r['n_samples'] else None
+    prepare_matrix_loaders(root, records, enabled=prepare_browser_matrices)
     # Escape script delimiters even if user-defined names contain HTML.
     payload=json.dumps(records,ensure_ascii=True,allow_nan=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     template=Path(__file__).with_name('report_template.html').read_text(encoding='utf-8')
