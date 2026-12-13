@@ -2,6 +2,7 @@
 Requires numpy, pandas, scipy and plotly (no new R dependencies).
 """
 import json
+import re
 import hashlib
 import base64
 import warnings
@@ -217,13 +218,47 @@ def prepare_matrix_loaders(root, records, enabled=True):
             r['matrix_loader'] = seen[key]
 
 
+def order_report_records(records):
+    """Use the original #1738 dataset definition and #1719 method order.
+
+    Old/incomplete records fall back deterministically to dataset name and
+    numeric method order. Keep all-samples first, then configured subsets.
+    """
+    dataset_rank, scope_rank, method_rank = {}, {'all-samples': 0}, {}
+    for r in records:
+        settings = r.get('settings', {})
+        # Match the original KNIME #1738 parser: 4 or 5 quoted fields per line.
+        for line in str(settings.get('data_to_test_lists', '')).splitlines():
+            fields = re.findall(r'"([^"]*)"', line)
+            if len(fields) not in (4, 5):
+                continue
+            name = fields[3]
+            dataset_rank.setdefault(name, len(dataset_rank))
+            if len(fields) == 5:
+                for i, method in enumerate(split(fields[4])):
+                    if method.isdigit():
+                        method_rank.setdefault((name, int(method)), i)
+        for i, method in enumerate(split(settings.get('methods_current_data', ''))):
+            if method.isdigit():
+                method_rank.setdefault((r['dataset'], int(method)), i)
+        for spec in split(settings.get('subset_list', '')):
+            scope = spec.replace(' ', '').replace('+', '-')
+            scope_rank.setdefault(scope, len(scope_rank))
+    records.sort(key=lambda r: (
+        scope_rank.get(r['subset'], len(scope_rank)), r['subset'],
+        dataset_rank.get(r['dataset'], len(dataset_rank)), r['dataset'],
+        method_rank.get((r['dataset'], int(r['method'])), len(METHODS)),
+        int(r['method'])))
+    return records
+
+
 def build_comparison_report(output_dir, prepare_browser_matrices=True):
     """Run after ALL existing loop ends. No network or browser server required."""
     from plotly.offline import get_plotlyjs
     root=Path(output_dir)
     records=[json.loads(p.read_text(encoding='utf-8')) for p in (root/'.report_records').glob('*.json')]
     if not records: raise ValueError('No report records found in '+str(root))
-    records.sort(key=lambda r:(r['subset']!='all-samples',r['subset'],r['dataset'],r['method']))
+    order_report_records(records)
     for r in records:
         r['figures'] = resolve_figures(root, r)
         r['completeness_input']=r['n_valid']/(r['n_input']*r['n_samples']) if r['n_input'] and r['n_samples'] else None
