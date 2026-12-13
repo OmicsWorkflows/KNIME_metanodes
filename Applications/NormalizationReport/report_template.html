@@ -42,9 +42,10 @@ body{font:14px system-ui,sans-serif;background:#f4f6f8;color:#18283a;margin:0}ma
 .pairwise-error{flex-basis:100%;color:#a4161a;background:#fff1f1;border:1px solid #efb8b8;border-radius:5px;padding:7px 9px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
 .pairwise-error[hidden]{display:none}
 .figure-export{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}.figure-export button{font:inherit;font-size:12px;padding:4px 8px;cursor:pointer}.figure-export .export-status{font-size:12px;overflow-wrap:anywhere}.figure-export .export-status.error{color:#a4161a;font-weight:600}@media print{.figure-export{display:none!important}}
-</style><script>/*__PLOTLY__*/</script></head><body><main><h1 id="report-top">Normalization tests — QC comparison</h1><p class="muted">Offline report · quantitative matrices and analysis settings retained separately · plots created from precomputed statistics as you scroll or select a figure. · Report v0.3.1.3 (independent dendrograms + SVG export)</p>
+.preferences-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding-top:7px;border-top:1px solid #dce3e9}.preferences-bar button{font:inherit;font-size:12px;padding:4px 8px;cursor:pointer}.preferences-bar label{font-size:12px}.preferences-bar .prefs-status{flex-basis:100%;font-size:12px;color:#53677a}.preferences-bar .prefs-status.error{color:#a4161a;font-weight:600}@media print{.preferences-bar{display:none!important}}
+</style><script>/*__PLOTLY__*/</script></head><body><main><h1 id="report-top">Normalization tests — QC comparison</h1><p class="muted">Offline report · quantitative matrices and analysis settings retained separately · plots created from precomputed statistics as you scroll or select a figure. · Report v0.3.1.4 (persistent viewer settings)</p>
 <details id="overview-section"><summary>All datasets / methods / subsets — summary</summary><div id="overview" class="scroll"></div></details>
-<div class="controls" id="controls"><div class="settings-rail"><button id="settings-toggle" type="button" aria-expanded="true" aria-controls="settings-body">Settings ▾</button><span id="settings-brief" class="muted"></span><button id="settings-pin" type="button" aria-pressed="true">Hide settings</button></div><div id="settings-body"><div class="control-line"><label>Subset <select id="scope"></select></label><label>View <select id="view"><option value="scroll" selected>Continuous report</option><option value="single">Single plot</option></select></label><label id="metric-control" hidden>Plot <select id="metric"></select></label><label id="jump-control">Jump to <select id="jump"></select></label><label>Panels <select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div><div class="selection-grid" id="selectors"></div><div class="control-line"><label><input id="common" type="checkbox" checked> Default common sample order (first panel)</label><label><input id="lock" type="checkbox" checked> Shared axes where comparable</label><label><input id="group-strips" type="checkbox" checked> Heatmap group annotations</label><label id="original-control"><input id="original" type="checkbox" checked> Include existing figures</label></div><div id="section-actions"><button type="button" id="expand-all">Expand all plots</button><button type="button" id="collapse-all">Collapse all plots</button></div><p class="muted" id="note"></p></div></div><details id="settings-section"><summary>Selected datasets — completeness, sample mapping and settings</summary><div id="panel-info" class="comparison-grid"></div></details><div id="panels"></div><details id="limitations-section"><summary>Interpretation and limitations</summary><p>Finite values are valid, including zero on the assumed log scale. Scope completeness excludes rows with no valid values within that scope; input completeness retains them. Jaccard uses the union of detected features; Phi includes joint absence within the scope feature universe. Pearson uses pairwise complete observations (minimum 3). Undefined coefficients are blank. Group colours are consistent across the report. Interactive heatmap group strips follow the actual sample order; the colour range is shared per metric across selected panels. Automatic scaling can use all cells (default for Pearson, including diagonal) or off-diagonal cells across all selected panels. Clustering, labels and dendrograms are configurable per heatmap. Density colour is relative within each plot, based on a smoothed 2D histogram, not an absolute cross-panel density. Manual clipping changes colours only, not values. Group keys and clickable legends are HTML elements outside the exported Plotly PNG. Common ordering uses the first panel's selected sample order, restricted to each panel's sample names; extra names are appended. Intensity units may differ between datasets and normalization methods. Abundance deciles are independently assigned within each dataset/method/scope using observed medians; the same features are used across group curves within a panel, but bins need not represent the same features across panels. No technical replicate aggregation or statistical testing is performed. Exported row keys may be generated by KNIME and must not be assumed to identify the same features across matrices. Existing PNGs are unchanged and may have different axes or clustering from the interactive plots.</p></details></main><aside id="section-nav" class="section-nav" aria-label="Report navigation"><button class="nav-rail" id="nav-toggle" type="button" aria-controls="nav-drawer" aria-expanded="false" title="Hover to preview; click to pin navigation">Sections ☰</button><nav id="nav-drawer" class="nav-drawer" aria-label="Jump to report section" hidden><div class="nav-head"><strong>Report sections</strong><button id="nav-pin" type="button" aria-pressed="false">Pin</button><button id="nav-close" type="button" aria-label="Hide navigation">×</button></div><p class="nav-caption">Jump to a section to open it. ▸ collapsed · ▾ expanded</p><div class="nav-bulk" id="nav-bulk"><button id="nav-expand" type="button">Expand all plots</button><button id="nav-collapse" type="button">Collapse all plots</button></div><div class="nav-list" id="nav-list"></div></nav></aside>
+<div class="controls" id="controls"><div class="settings-rail"><button id="settings-toggle" type="button" aria-expanded="true" aria-controls="settings-body">Settings ▾</button><span id="settings-brief" class="muted"></span><button id="settings-pin" type="button" aria-pressed="true">Hide settings</button></div><div id="settings-body"><div class="control-line"><label>Subset <select id="scope"></select></label><label>View <select id="view"><option value="scroll" selected>Continuous report</option><option value="single">Single plot</option></select></label><label id="metric-control" hidden>Plot <select id="metric"></select></label><label id="jump-control">Jump to <select id="jump"></select></label><label>Panels <select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div><div class="selection-grid" id="selectors"></div><div class="control-line"><label><input id="common" type="checkbox" checked> Default common sample order (first panel)</label><label><input id="lock" type="checkbox" checked> Shared axes where comparable</label><label><input id="group-strips" type="checkbox" checked> Heatmap group annotations</label><label id="original-control"><input id="original" type="checkbox" checked> Include existing figures</label></div><div id="section-actions"><button type="button" id="expand-all">Expand all plots</button><button type="button" id="collapse-all">Collapse all plots</button></div><div class="preferences-bar"><label><input id="prefs-remember" type="checkbox" checked> Remember settings in this browser</label><button id="prefs-save" type="button">Save settings (JSON)</button><button id="prefs-load" type="button">Load settings (JSON)</button><input id="prefs-file" type="file" accept=".json,application/json" hidden><button id="prefs-reset" type="button">Reset viewer settings</button><span id="prefs-status" class="prefs-status" role="status" aria-live="polite"></span></div><p class="muted" id="note"></p></div></div><details id="settings-section"><summary>Selected datasets — completeness, sample mapping and settings</summary><div id="panel-info" class="comparison-grid"></div></details><div id="panels"></div><details id="limitations-section"><summary>Interpretation and limitations</summary><p>Finite values are valid, including zero on the assumed log scale. Scope completeness excludes rows with no valid values within that scope; input completeness retains them. Jaccard uses the union of detected features; Phi includes joint absence within the scope feature universe. Pearson uses pairwise complete observations (minimum 3). Undefined coefficients are blank. Group colours are consistent across the report. Interactive heatmap group strips follow the actual sample order; the colour range is shared per metric across selected panels. Automatic scaling can use all cells (default for Pearson, including diagonal) or off-diagonal cells across all selected panels. Clustering, labels and dendrograms are configurable per heatmap. Density colour is relative within each plot, based on a smoothed 2D histogram, not an absolute cross-panel density. Manual clipping changes colours only, not values. Group keys and clickable legends are HTML elements outside the exported Plotly PNG. Common ordering uses the first panel's selected sample order, restricted to each panel's sample names; extra names are appended. Intensity units may differ between datasets and normalization methods. Abundance deciles are independently assigned within each dataset/method/scope using observed medians; the same features are used across group curves within a panel, but bins need not represent the same features across panels. No technical replicate aggregation or statistical testing is performed. Exported row keys may be generated by KNIME and must not be assumed to identify the same features across matrices. Existing PNGs are unchanged and may have different axes or clustering from the interactive plots.</p></details></main><aside id="section-nav" class="section-nav" aria-label="Report navigation"><button class="nav-rail" id="nav-toggle" type="button" aria-controls="nav-drawer" aria-expanded="false" title="Hover to preview; click to pin navigation">Sections ☰</button><nav id="nav-drawer" class="nav-drawer" aria-label="Jump to report section" hidden><div class="nav-head"><strong>Report sections</strong><button id="nav-pin" type="button" aria-pressed="false">Pin</button><button id="nav-close" type="button" aria-label="Hide navigation">×</button></div><p class="nav-caption">Jump to a section to open it. ▸ collapsed · ▾ expanded</p><div class="nav-bulk" id="nav-bulk"><button id="nav-expand" type="button">Expand all plots</button><button id="nav-collapse" type="button">Collapse all plots</button></div><div class="nav-list" id="nav-list"></div></nav></aside>
 <script type="application/json" id="data">__REPORT_DATA__</script><script>
 'use strict';
 const R=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
@@ -255,7 +256,7 @@ rs.forEach((r,i)=>{let p=el('div');p.className='panel';let h=el('div',`Panel ${i
 let task=()=>{if(!div.isConnected||!section.open)return;div.className='plot';div.style.minHeight='';div.replaceChildren();let fail=err=>{if(!div.isConnected)return;if(metric==='pairmatrix'||metric==='pairplot')pairwiseFailure(div,r,err);else{let p=el('p','Plot error: '+err.message);p.className='pairwise-error';div.append(p)}};try{let result=drawPlot(div,r,rs,metric);Promise.resolve(result).then(()=>{if(div.isConnected)figureExportControls(div,r,metric)}).catch(fail)}catch(err){fail(err)}};
 let started=false;let run=()=>{if(started||!section.open||!div.isConnected)return;started=true;task()};activate.push(()=>{if(started){if(div._fullLayout)Plotly.Plots.resize(div).catch(()=>{})}else if(localObserver){tasks.set(div,run);localObserver.observe(div)}else run()});if(section.open)activate[activate.length-1]()});
 section.addEventListener('toggle',()=>{if(!section.isConnected)return;if(!single){if(section.open)collapsedMetrics.delete(metric);else collapsedMetrics.add(metric)}if(section.open)requestAnimationFrame(()=>{if(section.open&&section.isConnected)activate.forEach(f=>f())});else if(localObserver){section.querySelectorAll('.plot.pending').forEach(p=>{tasks.delete(p);localObserver.unobserve(p)})}syncNav();scheduleActive()});
-});buildNav(visible,single);updateOffset()}
+});buildNav(visible,single);updateOffset();schedulePrefs()}
 
 function updateOffset(){document.documentElement.style.setProperty('--sticky-offset',(getComputedStyle($('controls')).position==='sticky'?$('controls').offsetHeight+18:12)+'px');scheduleActive()}
 if(typeof ResizeObserver==='function')new ResizeObserver(updateOffset).observe($('controls'));
@@ -340,5 +341,107 @@ else {let z=ix.map(j=>ix.map(k=>r[metric][j][k]));return drawClusterHeat(div,r,r
 if(['box','sample','deciles','filter'].includes(metric)){legendBelow(div,data.map((t,index)=>({name:t.name,color:(t.marker&&t.marker.color)||(t.line&&t.line.color)||'#25384b',index})),true)}
 div.style.height=layout.height+'px';return Plotly.newPlot(div,data,layout,{responsive:true,displaylogo:false,toImageButtonOptions:{format:'png',filename:r.dataset+'_'+r.method+'_'+r.subset+'_'+metric,scale:2}});
 }
-['scope','n'].forEach(id=>$(id).addEventListener('change',makePanels));['metric','common','lock','view','original','group-strips'].forEach(id=>$(id).addEventListener('change',render));$('jump').addEventListener('change',()=>{if($('jump').value!=='')jumpTo('section-'+$('jump').value);$('jump').value=''});makePanels();settingsVisibility();
+['scope','n'].forEach(id=>$(id).addEventListener('change',makePanels));['metric','common','lock','view','original','group-strips'].forEach(id=>$(id).addEventListener('change',render));$('jump').addEventListener('change',()=>{if($('jump').value!=='')jumpTo('section-'+$('jump').value);$('jump').value=''});
+/* v0.3.1.4: browser-local preferences, plus portable JSON settings. No data payloads. */
+const prefType='NormalizationReport.viewerSettings', prefVersion=1;
+const prefKey=prefType+'.v'+prefVersion+':'+location.href.split('#')[0].split('?')[0];
+const prefSelects=['scope','view','metric','n'], prefChecks=['common','lock','group-strips','original'];
+const prefDetails=['overview-section','settings-section','limitations-section'];
+const knownMetrics=new Set(metrics.map(x=>x[0]));
+const copyPref=x=>JSON.parse(JSON.stringify(x));
+const isPrefObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const ownPref=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
+function capturePrefs(){
+  return {type:prefType,version:prefVersion,
+    global:Object.fromEntries([...prefSelects.map(k=>[k,$(k).value]),...prefChecks.map(k=>[k,$(k).checked])]),
+    panels:records().map(r=>[r.dataset,r.method]),
+    diagnostics:copyPref(v3state),clustering:copyPref(clusterStates),heatmaps:copyPref(heatSettings),
+    collapsed:[...collapsedMetrics],details:Object.fromEntries(prefDetails.map(k=>[k,$(k).open])),
+    settingsPinned,navPinned,autoMatrixLoad};
+}
+const defaultPrefs=copyPref(capturePrefs());
+// Validate imports against the supported controls. Never merge arbitrary keys into state.
+const enumPrefs={pca:['center','scale'],pcaTop:['0','500','1000','2000','5000'],density:['sample','group'],diff:['pearson','jaccard','phi','shared'],upsetSort:['count','degree','missing'],upsetFilter:['all','notall','oneabsent','onepresent'],groupRule:['percent','count'],missingRef:['group','all'],missingMode:['count','percent'],pairType:['ma','scatter'],matrixMode:['mixed','scatter','ma']};
+const numberPrefs={pcx:[1,100000],pcy:[1,100000],upsetN:[1,100],groupThreshold:[0,100],groupMinCount:[1,100000],missingThreshold:[1,100],pairMax:[PAIR_MIN,PAIR_MAX],matrixPoints:[PREVIEW_MIN,PREVIEW_MAX]};
+function restorePrefs(p){
+  if(!isPrefObject(p)||p.type!==prefType||p.version!==prefVersion)throw Error('Not a supported Normalization Report settings file (schema v1).');
+  const d=defaultPrefs, g=isPrefObject(p.global)?p.global:{};
+  let warnings=[];
+  for(const key of prefSelects){let value=ownPref(g,key)?g[key]:d.global[key],s=$(key);if([...s.options].some(o=>o.value===value))s.value=value;else{s.value=d.global[key];warnings.push(key+' unavailable')}}
+  for(const key of prefChecks)$(key).checked=typeof g[key]==='boolean'?g[key]:d.global[key];
+  const avail=R.filter(r=>r.subset===$('scope').value);
+  choices=[];
+  if(Array.isArray(p.panels))p.panels.slice(0,4).forEach((a,i)=>{if(Array.isArray(a)&&a.length===2&&typeof a[0]==='string'&&['number','string'].includes(typeof a[1])){let match=avail.find(r=>r.dataset===a[0]&&String(r.method)===String(a[1]));if(match)choices[i]=k(match);else warnings.push('panel '+(i+1)+' unavailable')}});
+  Object.assign(v3state,copyPref(d.diagnostics));
+  const v=isPrefObject(p.diagnostics)?p.diagnostics:{};
+  for(const key of Object.keys(d.diagnostics)){
+    const value=v[key];
+    if(ownPref(enumPrefs,key)){if(enumPrefs[key].includes(value))v3state[key]=value;continue}
+    if(ownPref(numberPrefs,key)){const [lo,hi]=numberPrefs[key];if(Number.isFinite(value)&&value>=lo&&value<=hi)v3state[key]=Math.round(value);continue}
+    if(typeof d.diagnostics[key]==='boolean'&&typeof value==='boolean')v3state[key]=value;
+  }
+  if(typeof v.diffRange==='string'&&(v.diffRange===''||(Number.isFinite(Number(v.diffRange))&&Number(v.diffRange)>0)))v3state.diffRange=v.diffRange;
+  const selected=Array.from({length:Number($('n').value)},(_,i)=>avail.find(r=>k(r)===choices[i])||avail[i%avail.length]);
+  const samples=selected.length?pairNames(selected):[];
+  for(const key of ['pairA','pairB'])if(typeof v[key]==='string'&&samples.includes(v[key]))v3state[key]=v[key];
+  if(Array.isArray(v.matrixSamples)){
+    let matched=[...new Set(v.matrixSamples.filter(n=>typeof n==='string'&&samples.includes(n)))].slice(0,MATRIX_MAX);
+    if(matched.length>=MATRIX_MIN)v3state.matrixSamples=matched;
+    if(matched.length!==v.matrixSamples.length)warnings.push('some saved samples unavailable');
+  }
+  // Preserve settings even for sections not currently visible.
+  for(const key of Object.keys(clusterStates))delete clusterStates[key];
+  const cs=isPrefObject(p.clustering)?p.clustering:{};
+  for(const m of knownMetrics){if(!ownPref(cs,m)||!isPrefObject(cs[m]))continue;const c=clusterState(m),a=cs[m];if(clusterOptions.some(x=>x[0]===a.basis))c.basis=a.basis;if(['average','complete','single'].includes(a.linkage))c.linkage=a.linkage;if(a.common===null||typeof a.common==='boolean')c.common=a.common;for(const key of ['treeTop','treeLeft','values','readable'])if(typeof a[key]==='boolean')c[key]=a[key];}
+  const hs=isPrefObject(p.heatmaps)?p.heatmaps:{};
+  for(const m of heatMetrics){const h=heatSettings[m],a=ownPref(hs,m)&&isPrefObject(hs[m])?hs[m]:{};Object.assign(h,copyPref(d.heatmaps[m]));if(typeof a.palette==='string'&&ownPref(palettes,a.palette))h.palette=a.palette;if(typeof a.reverse==='boolean')h.reverse=a.reverse;if(Array.isArray(a.manual)&&a.manual.length===2&&a.manual.every(Number.isFinite)&&a.manual[0]<a.manual[1]&&a.manual[0]>=(m==='pearson'||m==='phi'?-1:0)&&(m==='shared'||a.manual[1]<=1))h.manual=a.manual.slice();if(['legacy','auto','full','manual'].includes(a.mode)&&(a.mode!=='manual'||h.manual))h.mode=a.mode;}
+  collapsedMetrics.clear();if(Array.isArray(p.collapsed))p.collapsed.filter(x=>knownMetrics.has(x)).forEach(x=>collapsedMetrics.add(x));
+  for(const key of prefDetails)$(key).open=isPrefObject(p.details)&&typeof p.details[key]==='boolean'?p.details[key]:d.details[key];
+  settingsPinned=typeof p.settingsPinned==='boolean'?p.settingsPinned:d.settingsPinned;
+  navPinned=typeof p.navPinned==='boolean'?p.navPinned:d.navPinned;
+  autoMatrixLoad=typeof p.autoMatrixLoad==='boolean'?p.autoMatrixLoad:d.autoMatrixLoad;
+  settingsHover=false;settingsSuppressed=false;navHover=false;navSuppressed=false;
+  // Imported PCA settings may refer to components not available in a new dataset.
+  let maxPC=Math.min(...selected.map(r=>chosenPca(r)?.variance.length||0));
+  if(maxPC>=2){v3state.pcx=Math.min(v3state.pcx,maxPC);v3state.pcy=Math.min(v3state.pcy,maxPC);if(v3state.pcx===v3state.pcy)v3state.pcy=v3state.pcx===1?2:1;}
+  return warnings;
+}
+let prefsTimer=null,prefsReady=false,prefsStorageOK=true,prefsLast='',prefsMessage='';
+function prefStatus(message,error=false){const e=$('prefs-status');e.textContent=message;e.classList.toggle('error',error)}
+function saveLocalPrefs(){
+  if(!prefsReady)return;
+  try{
+    let remember=$('prefs-remember').checked;
+    const payload=JSON.stringify({remember,settings:remember?capturePrefs():null});
+    if(payload!==prefsLast){localStorage.setItem(prefKey,payload);prefsLast=payload;}
+    prefsStorageOK=true;
+    if(!prefsMessage)prefStatus(remember?'Settings remembered for this report in this browser. Use JSON to transfer them.':'Automatic saving off. Use Save settings (JSON) for a portable copy.');
+  }catch(e){prefsStorageOK=false;prefStatus('Browser storage is unavailable or full. Use Save settings (JSON) and Load settings (JSON).',true)}
+}
+function schedulePrefs(){if(!prefsReady)return;clearTimeout(prefsTimer);prefsTimer=setTimeout(saveLocalPrefs,180)}
+function applyPrefs(p){let warnings=restorePrefs(p);makePanels();settingsVisibility();navVisibility();schedulePrefs();return warnings}
+function bootPrefs(){
+  let restored=false;
+  try{const raw=localStorage.getItem(prefKey);if(raw){const cached=JSON.parse(raw);$('prefs-remember').checked=cached.remember!==false;if(cached.remember!==false&&cached.settings){restorePrefs(cached.settings);restored=true;}}}catch(e){prefsStorageOK=false;prefStatus('Saved settings could not be read. Defaults used; JSON save/load remains available.',true)}
+  makePanels();settingsVisibility();navVisibility();prefsReady=true;
+  saveLocalPrefs();if(restored&&prefsStorageOK)prefStatus('Previously saved settings restored for this report.');
+}
+$('prefs-remember').addEventListener('change',()=>{prefsMessage='';prefsLast='';saveLocalPrefs()});
+$('prefs-save').addEventListener('click',()=>{try{saveExportBlob(new Blob([JSON.stringify(capturePrefs(),null,2)+'\n'],{type:'application/json'}),'normalization_report_settings.json');prefsMessage='Settings JSON exported.';prefStatus(prefsMessage)}catch(e){prefsMessage='';prefStatus('Unable to export settings: '+e.message,true)}});
+$('prefs-load').addEventListener('click',()=>$('prefs-file').click());
+$('prefs-file').addEventListener('change',async()=>{let file=$('prefs-file').files[0];$('prefs-file').value='';if(!file)return;try{if(file.size>262144)throw Error('Settings file exceeds 256 KiB.');let p=JSON.parse(await file.text());let warnings=applyPrefs(p);prefsMessage='Settings imported'+(warnings.length?'; unavailable choices replaced with defaults ('+warnings.join('; ')+')':'.');prefStatus(prefsMessage);saveLocalPrefs()}catch(e){prefsMessage='';prefStatus('Could not import settings: '+e.message,true)}});
+$('prefs-reset').addEventListener('click',()=>{try{applyPrefs(defaultPrefs);prefsLast='';prefsMessage='Viewer defaults restored.';prefStatus(prefsMessage);saveLocalPrefs()}catch(e){prefsMessage='';prefStatus('Could not reset settings: '+e.message,true)}});
+// Capture committed settings (including controls that are replaced during render).
+// Debouncing avoids repeated disk writes; pagehide flushes immediately.
+for(const type of ['change','click','keydown'])document.addEventListener(type,e=>{
+  if(type==='keydown'&&!['Enter','Escape'].includes(e.key))return;
+  const t=e.target;if(!(t instanceof Element))return;
+  if(t.closest('.preferences-bar'))return;
+  if(t.closest('#controls,.heat-controls,#section-nav,summary,.matrix-preview')||e.key==='Escape'){prefsMessage='';schedulePrefs()}
+},true);
+document.addEventListener('toggle',e=>{if(e.target.matches?.('details.metric-section,#overview-section,#settings-section,#limitations-section'))schedulePrefs()},true);
+window.addEventListener('pagehide',saveLocalPrefs);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveLocalPrefs()});
+bootPrefs();
+
 </script></body></html>
