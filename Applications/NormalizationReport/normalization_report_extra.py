@@ -109,3 +109,31 @@ def enrich(record, data):
     record['binary']=binary_patterns(a)
     record['schema_version']=3
     return record
+
+
+def profile_clusterings(record):
+    """Legacy-style Euclidean distance between rows of the displayed matrix.
+    Exclude undefined profiles rather than substituting distances; preserve samples
+    as unclustered at the end. No need for original intensities.
+    """
+    out = {}
+    for metric in ('pearson', 'jaccard', 'phi', 'shared'):
+        sim = np.asarray(record[metric], dtype=float)
+        keep = np.flatnonzero(np.isfinite(np.diag(sim))).tolist()
+        while len(keep) > 1:
+            bad = ~np.isfinite(sim[np.ix_(keep, keep)])
+            if not bad.any():
+                break
+            keep.pop(int(np.argmax(bad.sum(axis=1))))
+        excluded = [i for i in range(len(sim)) if i not in keep]
+        for method in ('average', 'complete', 'single'):
+            key = metric + '-profile-' + method
+            if len(keep) < 2:
+                out[key] = dict(order=keep+excluded, excluded=excluded, branches=[], leaves=keep)
+                continue
+            z = linkage(sim[np.ix_(keep, keep)], metric='euclidean', method=method)
+            tree = dendrogram(z, no_plot=True)
+            leaves = [keep[i] for i in tree['leaves']]
+            out[key] = dict(order=leaves+excluded, excluded=excluded, leaves=leaves,
+                branches=[[[float((v-5)/10) for v in x], list(y)] for x,y in zip(tree['icoord'],tree['dcoord'])])
+    return out

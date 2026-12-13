@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import quote
 import numpy as np
 import pandas as pd
-from normalization_report_extra import enrich
+from normalization_report_extra import enrich, profile_clusterings
 from normalization_report_core import capture, clean, split, METHODS, PLOTS
 
 
@@ -261,6 +261,7 @@ def build_comparison_report(output_dir, prepare_browser_matrices=True):
     order_report_records(records)
     for r in records:
         r['figures'] = resolve_figures(root, r)
+        r.setdefault('clustering', {}).update(profile_clusterings(r))
         r['completeness_input']=r['n_valid']/(r['n_input']*r['n_samples']) if r['n_input'] and r['n_samples'] else None
     prepare_matrix_loaders(root, records, enabled=prepare_browser_matrices)
     # Escape script delimiters even if user-defined names contain HTML.
