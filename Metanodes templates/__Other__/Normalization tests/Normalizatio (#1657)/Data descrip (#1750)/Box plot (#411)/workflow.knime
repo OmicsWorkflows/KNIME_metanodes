@@ -40,7 +40,7 @@
                     <entry key="0" type="xint" value="750"/>
                     <entry key="1" type="xint" value="217"/>
                     <entry key="2" type="xint" value="102"/>
-                    <entry key="3" type="xint" value="97"/>
+                    <entry key="3" type="xint" value="80"/>
                 </config>
             </config>
         </config>
@@ -232,7 +232,7 @@
                     <entry key="0" type="xint" value="424"/>
                     <entry key="1" type="xint" value="-3"/>
                     <entry key="2" type="xint" value="106"/>
-                    <entry key="3" type="xint" value="97"/>
+                    <entry key="3" type="xint" value="80"/>
                 </config>
             </config>
         </config>
@@ -264,7 +264,7 @@
                     <entry key="0" type="xint" value="744"/>
                     <entry key="1" type="xint" value="-3"/>
                     <entry key="2" type="xint" value="100"/>
-                    <entry key="3" type="xint" value="97"/>
+                    <entry key="3" type="xint" value="80"/>
                 </config>
             </config>
         </config>

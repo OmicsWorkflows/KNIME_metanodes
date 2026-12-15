@@ -9,13 +9,13 @@
         <entry key="loops" type="xint" value="10"/>
     </config>
     <config key="variables">
+        <entry key="version" type="xstring" value="V_2019_09_13"/>
         <config key="tree">
             <config key="loops">
-                <entry key="used_variable" type="xstring" value="counting_loop"/>
+                <entry key="used_variable" type="xstring" value="legacy_subset_iterations"/>
                 <entry key="exposed_variable" type="xstring" isnull="true" value=""/>
             </config>
         </config>
-        <entry key="version" type="xstring" value="V_2019_09_13"/>
     </config>
     <config key="nodeAnnotation">
         <entry key="text" type="xstring" value="iterate over subsets"/>
