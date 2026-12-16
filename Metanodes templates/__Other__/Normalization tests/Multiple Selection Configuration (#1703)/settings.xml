@@ -13,7 +13,7 @@
         </config>
         <entry key="hideInDialog" type="xboolean" value="false"/>
         <entry key="parameterName" type="xstring" value="graphs"/>
-        <entry key="label" type="xstring" value="Graphs for all samples"/>
+        <entry key="label" type="xstring" value="Graphs for all samples (legacy, automatically generated in the report)"/>
         <entry key="description" type="xstring" value="Select which graphs do you want to create"/>
         <entry key="required" type="xboolean" value="true"/>
         <entry key="flowVariableName" type="xstring" value="graphs"/>
