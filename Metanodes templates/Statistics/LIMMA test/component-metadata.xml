@@ -1,101 +1,514 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component-metadata content-type="text/plain" xmlns="http://www.knime.org/core/node/workflow/metadata/v1.0">
     <author>knimeuser</author>
-    <created>2026-04-07T15:57:45.450+02:00</created>
-    <last-modified>2026-11-16T15:03:46.705+01:00</last-modified>
-    <description>LIMMA (Linear Models for Microarray Data) test for selected experimental design usecases. Expected usecase is 'single-channel' design using lmFit with least square method fitting. Only selected scenarios of experimental designs are implemented as well, namely: several groups, paired samples, one samples block design and combination of paired and single block design (yet to be fully implemented in this version). This metanode also enables the automatic generation of volcano plots and p-distribution plots for all contrasts.
+    <created>2026-12-21T15:39:01.339+01:00</created>
+    <last-modified>2026-12-21T15:40:12.545+01:00</last-modified>
+    <description>LIMMA (Linear Models for Microarray Data) test for selected experimental design use cases. The expected use case is a 'single-channel' design using lmFit with ordinary or generalized least-squares model fitting. Supported experimental designs include independent sample groups, paired samples, batch/block designs, multiple additive categorical fixed effects and combinations thereof. Correlation between technical replicates originating from the same biological sample can additionally be modelled using the duplicateCorrelation function.
 
-See e.g. LIMMA useguide for more details on selected settings explanation (https://www.bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf).
+Simple, weighted and complex linear contrasts, including interaction-like comparisons, are supported.
 
-Missing values are treated row-wise, e.g. protein group wise. In case there is no non-missing value in any sample type name (i.e. in A, B or C columns), the whole row is excluded from the statistical evaluation during lmFit step!
+The metanode also provides an evaluation of the individual fixed effects included in the statistical model, allowing the user to assess their influence on the measured abundance values.
+
+This metanode also enables the automatic generation of volcano plots and p-distribution plots for individual contrasts.
+
+See e.g. the LIMMA User's Guide for more details on selected settings and their explanation (https://www.bioconductor.org/packages/release/bioc/vignettes/limma/inst/doc/usersguide.pdf).
+
+Missing values are treated row-wise, e.g. protein group-wise. LIMMA allows missing values in the input data matrix and fits the specified linear model using the available numerical values for each row. However, insufficient observations or missing values affecting the estimability of individual model coefficients may result in missing statistical evaluation results for some or all comparisons.
 
 Several more or less connected inputs are needed for proper results:
-- Data columns:
-Data columns to be used during the LIMMA test (e.g. columns A1,A2,A3,B1,B2,B3,C1,C2,C3); already normalized and log (any base relevant for further processing) transformed data are expected!
+
+- Data columns
+
+Data columns to be used during the LIMMA test (e.g. columns A1,A2,A3,B1,B2,B3,C1,C2,C3); already normalized and log-transformed data are expected. The same logarithm base must be used for all input values. Log2-transformed data are recommended.
+
+When technical replicates are available, individual technical measurements can be provided as separate data columns. There is no need to average the technical replicates before LIMMA processing if the corresponding biological sample IDs are specified.
 
 - Use only cases quantified in at least specified number of replicates in at least one sample?
-Option to cover only cases quantified in at least specified number of replicates in at least one sample; one can use either single threshold for all samples or separate threshold for each sample
+
+Option to retain only cases quantified in at least the specified number of replicates in at least one sample group; one can use either a single threshold for all sample groups or separate thresholds for individual sample groups.
+
+If biological sample IDs are not specified, individual measurements are considered independent biological replicates for filtering purposes.
+
+If biological sample IDs are specified, filtering is based on the number of independently quantified biological samples rather than the number of individual technical measurements.
+
+A biological sample is considered quantified if at least one of its technical replicates is quantified. Multiple quantified technical replicates originating from the same biological sample therefore contribute only one count towards the filtering threshold.
+
+For example, if a protein is quantified in all three technical replicates of only one biological sample, it is considered quantified in one biological replicate, not three replicates.
+
+The original intensity values and individual technical replicate measurements are retained for subsequent LIMMA processing. No averaging or aggregation of intensity values is performed during this filtering step.
+
+Note that the filtering is based on the availability of numerical values in the input data. If missing values have already been imputed, these imputed values may also be considered quantified.
 
 - Experimental design:
-Should be provided in the form of sample type names in the same order as data columns without replicate number specification (e.g. "A,A,A,B,B,B,C,C,C")
 
-- Samples pairs:
-Information about the pairs of samples (e.g. different tissues coming from a single patient) where the pairs of samples have to be specified using identical identificator, e.g. "1,2,3,1,2,3" for 3 pairs of samples 1, 2 and 3
+Should be provided in the form of sample type names in the same order as the data columns without replicate number specification (e.g. "A,A,A,B,B,B,C,C,C").
 
-- Samples blocks:
-Similarly to samples pairs you can specify also samples blocks for block design, e.g. if you want to specify batch effects between individual replicates; blocks of samples have to be specified using identical identificator, e.g. "batch1,batch1,batch1,batch2,batch2,batch2,batch3,batch3,batch3" for 3 blocks of samples "batch1", "batch2" and "batch3"
+The specified sample types represent the primary experimental factor of the LIMMA design matrix. Additional categorical fixed effects can be specified separately using the Samples additive fixed effects field.
+
+When technical replicates are present, all measurements originating from the same biological sample must have the same sample type name.
+
+Sample type names must be compatible with R variable naming conventions to allow their use in contrast expressions. The use of letters, numbers and underscores is recommended, with names starting with a letter. Avoid spaces and characters representing mathematical operators.
+
+- Samples pairs (legacy):
+
+Information about paired biological samples (e.g. different tissues coming from a single patient), where paired samples have to be specified using an identical identifier, e.g. "1,2,3,1,2,3" for 3 pairs of samples identified as 1, 2 and 3.
+
+Pairing is incorporated into the LIMMA design matrix as an additional categorical fixed effect.
+
+This field is retained for backward compatibility with previously configured workflows and may be removed in future versions. For newly configured analyses, specification of biological sample pairing using the Samples additive fixed effects field is recommended, e.g.:
+
+patient: 1,2,3,1,2,3
+
+Do not specify the same pairing information in both fields.
+
+Note that biological sample pairing and technical replication represent different aspects of the experimental design. Biological sample pairing accounts for systematic differences between paired experimental units, whereas biological sample IDs are used to model the correlation between repeated technical measurements of the same biological sample.
+
+Use "none" if not applicable.
+
+- Samples blocks (legacy):
+
+Similarly to sample pairing, you can specify sample blocks, e.g. if you want to account for batch effects between individual measurements. Measurements belonging to the same block have to be specified using an identical identifier, e.g. "batch1,batch1,batch1,batch2,batch2,batch2,batch3,batch3,batch3" for 3 blocks of samples identified as batch1, batch2 and batch3.
+
+Sample blocks specified in this field are incorporated into the LIMMA design matrix as an additional categorical fixed effect.
+
+This field is retained for backward compatibility with previously configured workflows and may be removed in future versions. For newly configured analyses, specification of batch effects using the Samples additive fixed effects field is recommended, e.g.:
+
+batch: batch1,batch1,batch1,batch2,batch2,batch2,batch3,batch3,batch3
+
+Do not specify the same blocking information in both fields.
+
+Note that this field specifies fixed effects in the design matrix and does not specify the correlation structure between repeated technical measurements.
+
+Use "none" if not applicable.
+
+- Samples additive fixed effects:
+
+Specification of additional categorical fixed effects to be included in the LIMMA design matrix, e.g. batches, cohorts, biological sample pairing, sample preparation conditions, acquisition series, instrument maintenance periods or other relevant experimental factors.
+
+For a single additive effect, provide a comma-separated list of values, e.g.:
+
+b1,b1,b2,b2,b3,b3
+
+In this case, the effect is internally assigned the name "additive".
+
+For one or more named additive effects, specify each effect using its name followed by a colon and comma-separated values, e.g.:
+
+cohort:
+b1,b1,b1,b2,b2,b2,
+b1,b1,b1,b2,b2,b2
+
+replicate:
+r1,r2,r3,r1,r2,r3,
+r1,r2,r3,r1,r2,r3
+
+maintenance:
+m1,m1,m2,m1,m2,m2,
+m1,m2,m2,m1,m1,m2
+
+Values of individual effects can be distributed across multiple lines for better readability. A new named effect starts with its name followed by a colon. Empty lines, leading and trailing whitespace and a single optional trailing comma on each line are ignored. Line breaks can also serve as separators between individual values.
+
+A single named additive effect can also be specified using this syntax.
+
+The number and order of values for each effect must correspond to the selected data columns. Effect names must be unique and contain only letters, numbers and underscores, starting with a letter. Each specified effect must contain at least two distinct levels.
+
+All specified effects are incorporated into the LIMMA design matrix as additive categorical fixed effects. Explicit interaction terms, continuous numerical covariates and multiple random-effect structures are not supported by this specification.
+
+Additional effects can be combined with the legacy Samples pairs and Samples blocks fields, provided that they do not represent redundant or completely confounded experimental information.
+
+Multiple experimental factors can be specified either as a single combined categorical effect or as separate named additive effects. For example, combined acquisition batch identifiers such as b1r1m1 and b2r2m2 can be specified as a single factor, or the corresponding cohort, acquisition series and maintenance effects can be specified separately.
+
+These two approaches do not necessarily represent equivalent statistical models. Separate additive effects assume that the contributions of the individual factors are additive, whereas a combined factor allows individual combinations of factor levels to have their own effects.
+
+Specification of separate named effects also allows the contribution of each experimental factor to be evaluated individually using the partial R² and logFC range statistics.
+
+The resulting design matrix must be of full rank, i.e. the specified model coefficients must be independently estimable. Completely confounded or redundant effects result in an error during design matrix validation.
+
+For example, specifying the same batch information in both the legacy Samples blocks field and the Samples additive fixed effects field results in redundant model coefficients and is not allowed.
+
+Use "none" or leave the field empty if no additional additive effects are required.
+
+- Biological sample IDs (technical replicate grouping):
+
+Specification of biological sample identifiers for modelling the correlation between repeated technical measurements of the same biological sample.
+
+Provide a comma-separated list of biological sample identifiers in the same order as the selected data columns, e.g.:
+
+A1,A1,A2,A2,B1,B1,B2,B2
+
+In this example, the corresponding experimental design would be:
+
+A,A,A,A,B,B,B,B
+
+The experiment therefore contains two biological replicates per sample group, each measured in two technical replicates.
+
+Identical identifiers must be used for all technical replicates originating from the same biological sample. Independent biological samples must have unique identifiers. Biological sample identifiers must not be shared between different sample groups.
+
+Do not provide technical replicate numbers (e.g. r1,r2,r3) in this field unless they genuinely identify the original biological samples.
+
+Unequal numbers of technical replicates per biological sample are supported. Biological samples measured only once can also be included, provided that repeated measurements of other biological samples are present.
+
+The consensus within-sample correlation is estimated using the LIMMA duplicateCorrelation function and incorporated into the linear model fitting using the block and correlation arguments of lmFit. Technical replicates are therefore not treated as independent biological observations.
+
+The estimated consensus correlation is reported in the R console. Higher positive correlation values generally indicate that repeated measurements of the same biological sample contain less independent information. However, correlation alone does not represent a complete measure of technical reproducibility or absolute agreement between measurements.
+
+Note that the specified biological sample identifiers do not represent an additional fixed effect in the design matrix.
+
+Systematic differences between technical replicate series, if relevant, can additionally be specified in the Samples additive fixed effects field, e.g.:
+
+replicate: r1,r2,r1,r2,r1,r2,r1,r2
+
+These two settings address different statistical aspects of the experimental design and can be used simultaneously.
+
+Do not specify the biological sample IDs themselves as an equivalent additional fixed effect, since this can prevent the within-sample correlation from being estimated separately.
+
+When biological sample IDs are specified, both replicate filtering and categorical evaluation are performed at the biological sample level. Individual technical measurements are nevertheless retained for the actual LIMMA model fitting.
+
+The statmod R package must be installed in the R environment used by KNIME for estimation of the within-sample correlation.
+
+Use "none" or leave the field empty if no technical replicate correlation modelling is required.
 
 - Comparisons:
-I.e. constrasts for LIMMA test to be tested for statistical difference separated by comma, e.g. B-A, C-A
+
+I.e. contrasts for the LIMMA test to be tested for statistical differences, separated by commas, e.g. B-A, C-A.
+
+Both simple and complex linear contrasts are supported. For example:
+
+--- Simple comparisons:
+
+B-A
+
+C-A
+
+--- Comparisons against an average of multiple sample groups:
+
+C-(A+B)/2
+
+--- Comparisons between averages of multiple sample groups:
+
+(A+B)/2-(C+D)/2
+
+--- Weighted comparisons:
+
+0.7*A+0.3*B-C
+
+--- Interaction-like comparisons (differences of differences):
+
+(B-A)-(D-C)
+
 Notes to the comparisons usage:
-- Because data to be tested are log transformed, ratio of not log transformed data ('B/A') equals to subtraction of their log transformed data ('log(B)-log(A)'). Therefore the comparison should be provided in a form of subtraction of control sample type (A in the example usecase) from 'influenced' sample type (B in the example usecase).
-- Sample pairs are not expected to be used in comparisons
-- Sample blocks effects can be tested similarly to sample types comparisons, the first block just should not be used in the comparison specification, i.e. instead of "batch2-batch1" and "batch1-batch3" one should specify "batch2" and "-batch3", respectively; comparisons not covering the first block are specified without any change (e.g. "batch3-batch2"); this stems from the LIMMA design specification within the R code, please, inspect the R snippet for more details on its implementation and consult the LIMMA manual as well
+
+- Because data to be tested are log-transformed, the ratio of non-log-transformed data ('B/A') corresponds to the subtraction of their log-transformed values ('log(B)-log(A)'). Therefore, a simple comparison should be provided in the form of subtraction of the control sample type (A in the example use case) from the influenced sample type (B in the example use case).
+- Averaging log-transformed abundances corresponds to calculating geometric means on the original abundance scale. For example, (A+B)/2-C represents the logarithm of the ratio of the geometric mean of A and B to C.
+- Complex contrasts can be used to test differences between groups of sample types, weighted combinations of sample types or differences between individual group effects.
+- Interaction-like contrasts can be used when the combinations of the relevant experimental conditions are represented by distinct sample type names in the primary experimental design. This does not require explicit interaction terms in the design formula.
+- When additional fixed effects or technical replicate correlation are included in the model, the resulting comparisons represent estimated differences between sample types accounting for these specified effects.
+- Contrast expressions must represent valid linear combinations of the available model coefficients. Products or ratios between model coefficients are not appropriate for linear contrast testing.
+- Contrast expressions resulting in all-zero or non-finite contrast coefficients are not accepted. For example, (A-B)-(A-B) does not represent a testable hypothesis.
+- Biological sample pairing identifiers and biological sample IDs used for technical replicate grouping are not normally expected to be used in comparisons.
+- Additional categorical fixed effects can also be tested using contrasts if their respective model coefficients are estimable. Unlike the primary experimental factor, the first level of each additional categorical factor is used as a reference level and is not represented by a separate coefficient in the design matrix.
+- For example, an additional named factor "batch" with levels b1, b2 and b3 will normally result in coefficients batchb2 and batchb3. To compare b2 against b1, specify "batchb2"; to compare b1 against b3, specify "-batchb3"; to compare b3 against b2, specify "batchb3-batchb2".
+- For legacy sample blocks, the original coefficient naming convention is retained, e.g. "batch2", "-batch3" or "batch3-batch2". Previously configured comparisons explicitly referring to legacy fixed-effect coefficients may require adjustment depending on the metanode version used.
+- Please inspect the generated design matrix coefficient names reported in the R console or the respective R snippet if you want to test effects other than the primary experimental factor. Consult the LIMMA User's Guide for further details.
 
 - Treat comparisons separately?
-By default it is checked, i.e. all specified comparisons (e.g. B-A and C-A mentioned above) will be tested and reported separately. If you want to test them all together as one 'factor', uncheck this option and you will get single table with statistics results like in case of one-way (one-factor) ANOVA.
-!!!COMMENT TO MISSING DATA HANDLING!!!
-Complete data matrix is considered during initial LIMMA processing (lmFit), so you may experience missing statistical evaluation results ('NaN') even if you have no missing value for concrete comparison of samples subset... This is because of missing values in all replicates of another sample (e.g. in C when A and B are compared). If you don't need to use all columns for the modeling step, perform LIMMA test for all comparisons separately not to introduce missing statistical evaluation results!
 
-- Log ratios test? 
-whether the input datamatrix should be treated as a list of log transformed ratios to be tested for a difference from zero; no design info, including also info on batches/pairs and contrasts to be calculatd is needed in this case; you need to provide experimental design (single ratio name used) if you want to use the metande filtering feature (to test cases with at least specified number of observed values)
+By default, it is checked, i.e. all specified comparisons (e.g. B-A and C-A mentioned above) will be tested and reported separately using moderated t-statistics.
+
+If you want to test them all together, uncheck this option and you will get a single table with statistics results based on the moderated F-statistic.
+
+At least two contrast expressions must be specified when joint testing is requested.
+
+This joint test evaluates the null hypothesis that all specified contrasts are equal to zero against the alternative that at least one of them differs from zero. For a simple experimental design covering all sample groups, this is analogous to a one-way ANOVA, but it can also account for additional fixed effects and technical replicate correlation when specified.
+
+The number of specified contrasts does not necessarily correspond to the number of linearly independent contrasts.
+
+For example, the following three contrasts:
+
+B-A,C-B,C-A
+
+have an effective contrast rank of two, since (B-A)+(C-B)=C-A.
+
+The effective contrast rank is reported in the R console when the specified contrasts are linearly dependent. The joint moderated F-test accounts for this linear dependency.
+
+The statistical significance obtained from the joint test does not identify which particular contrast is responsible for the observed difference. Individual contrast testing should be used to identify the direction and statistical significance of individual comparisons.
+
+!!!COMMENT TO MISSING DATA HANDLING!!!
+
+The complete selected data matrix is considered during initial LIMMA processing (lmFit), so you may experience missing statistical evaluation results ('NA' or 'NaN') even if you have no missing values for a concrete comparison of a subset of sample groups.
+
+This may occur because of missing values affecting other model coefficients or contrasts, insufficient residual degrees of freedom or non-estimable effects for a particular row.
+
+If you do not need to use all columns for the modelling step, consider performing separate LIMMA analyses using only the relevant subsets of samples. Please note that changing the set of input samples may also change the estimated residual variances, empirical-Bayes moderation, consensus correlation and other model parameters.
+
+Additional fixed effects and biological sample IDs must always correspond to the actual subset and order of selected data columns.
+
+For non-orthogonal designs with missing values, the contrast-specific standard errors calculated using contrasts.fit may be approximate. See the LIMMA documentation for further details on this limitation.
+
+- Log ratios test?
+
+Whether the input data matrix should be treated as a list of log-transformed ratios to be tested for a difference from zero.
+
+No experimental design information, including information on batches, sample pairing, additional additive effects, biological sample IDs and contrasts to be calculated, is needed for the statistical model fitting in this case. These additional experimental design settings are not applied in the log ratios test model.
+
+You need to provide an experimental design (single ratio name used) if you want to use the metanode filtering feature (to test cases with at least the specified number of observed values).
+
+The log ratios test assumes independent input ratio measurements. Repeated technical measurements of the same biological sample should not be treated as independent biological ratio measurements.
 
 - Calculate categorical evaluation related columns?
-whether to calculate columns for categorical evaluation of the LIMMA results namely number of numerical values for each sample group and their categorical evaluation (see the following form field for the categories names to be used); the columns are calculated only when there are two sample groups compared and the log ratio test is not performed
+
+Whether to calculate columns for categorical evaluation of the LIMMA results, namely the number of quantified replicates in individual sample groups, their contrast-based differences and categorical evaluation.
+
+Categorical evaluation is supported for simple and complex contrasts involving the primary experimental groups when the log ratios test is not performed.
+
+If biological sample IDs are not specified, individual measurements are counted as independent replicates.
+
+If biological sample IDs are specified, categorical evaluation is performed at the biological sample level. A biological sample is considered quantified if at least one of its technical replicates is quantified. Multiple quantified technical replicates originating from the same biological sample therefore contribute only one count.
+
+For simple contrasts between two experimental groups (e.g. B-A), categorical evaluation is based on the presence or absence of quantified samples in the numerator and denominator groups.
+
+For complex contrasts (e.g. (A+B)/2-(C+D)/2), the specified contrast expression is evaluated using the corresponding replicate counts.
+
+Contrasts involving additional fixed-effect coefficients, rather than only the primary experimental group coefficients, are skipped during categorical evaluation. The quantitative LIMMA results for such contrasts are not affected.
+
+The following six categories are used by default (see the following form field for the category names to be used):
+
+--- quant
+
+For simple contrasts, at least one sample is quantified in both the numerator and denominator groups.
+
+--- qual_up
+
+For simple contrasts, at least one sample is quantified in the numerator group, whereas no sample is quantified in the denominator group.
+
+--- qual_down
+
+For simple contrasts, at least one sample is quantified in the denominator group, whereas no sample is quantified in the numerator group.
+
+--- all_missing
+
+No sample is quantified in any of the experimental groups referenced by the contrast.
+
+--- complex_no_difference
+
+For complex contrasts, the specified contrast expression evaluated using replicate counts results in a value of zero (within numerical precision), while at least one sample is quantified in the referenced groups.
+
+--- complex_qual_difference
+
+For complex contrasts, the specified contrast expression evaluated using replicate counts results in a non-zero value.
+
+The names of the six categories can be customized, but their number and order must be preserved.
+
+!!!COMMENT TO COMPLEX CATEGORICAL EVALUATION!!!
+
+The categorical evaluation of complex contrasts represents an arithmetic evaluation of the replicate counts according to the specified contrast expression. It does not represent a statistical test or a direct evaluation of the protein abundance values.
+
+For example, consider the contrast:
+
+(A+B)/2-(C+D)/2
+
+If the numbers of quantified replicates in the four sample groups are A=3, B=1, C=2 and D=2, respectively, the resulting replicate-count contrast equals zero:
+
+(3+1)/2-(2+2)/2=0
+
+The resulting category is therefore complex_no_difference, despite the different replicate counts in the individual sample groups.
+
+Similarly, for interaction-like contrasts such as (A-B)-(C-D), differences in replicate counts may cancel each other.
+
+Consequently, the complex_no_difference category does not necessarily indicate identical quantification coverage between all contributing sample groups.
+
+The complex_qual_difference category indicates a non-zero contrast-based difference in replicate counts, not necessarily a biologically meaningful abundance difference.
+
+Differences in the total numbers of available biological replicates between experimental groups can also influence the resulting replicate-count contrast. The counts are not normalized to the total number of available replicates in each sample group.
+
+Categorical evaluation should therefore be interpreted together with the original replicate counts and quantitative LIMMA results.
+
+Note that this option does not modify the quantitative LIMMA model fitting or the input intensity values. Imputed input values may affect the categorical evaluation if they are treated as quantified values in the binary presence/absence matrix.
 
 - P-value adj. method:
-Method to adjust p-values on multiple hypothesis testing; p.adjust R function is used here, see its documentation for more details
 
-User can also set the name of the test to be used as newly created columns prefix.
+Method to adjust p-values for multiple hypothesis testing; the p.adjust R function is used here via LIMMA, see its documentation for more details.
+
+The Benjamini-Hochberg (BH) method is recommended for controlling the false discovery rate (FDR) in typical proteomics data analyses.
+
+When comparisons are treated separately, multiple hypothesis testing correction is performed separately for each comparison across the evaluated features. This does not constitute a joint FDR correction across all specified comparisons.
+
+When comparisons are tested jointly, multiple hypothesis testing correction is performed on the p-values of the joint moderated F-test.
+
+The user can also set the name of the test to be used as the newly created columns prefix.
 
 Metanode returns several statistics for each comparison including:
+
 - logFC:
-Mean values of input (log transformed) data subtracted based on the concrete comparison - e.g. average of three B column values minus average of three A column values for each row in case of B-A comparison, i.e. log fold change of not log transformed data using log of the same base
+
+Estimated difference between sample types or other model effects according to the specified contrast, expressed using the same logarithm base as the input data.
+
+For a simple experimental design without additional fixed effects or correlation modelling, this corresponds to the difference between the mean values of the input log-transformed data, e.g. the average of three B column values minus the average of three A column values for each row in the case of the B-A comparison.
+
+For more complex experimental designs, logFC represents the estimated contrast from the fitted linear model, accounting for the specified additional fixed effects and correlation structure.
+
+For log2-transformed input data, logFC represents the estimated log2 fold change for a simple group comparison. For complex contrasts, it represents the corresponding linear combination of estimated log2 abundance differences.
+
+For example, an interaction-like contrast represents a difference between two log2 fold changes rather than an individual group fold change.
 
 - P.value:
-Not adjusted raw p-value of moderated t-test statistics. This is not preferred p-value due to multiple hypothesis testing (each row represents one test) that needs to be addressed not to give to high false positive discovery rates
+
+Non-adjusted raw p-value of the moderated t-test statistic for individual contrasts or the moderated F-test statistic when multiple contrasts are tested jointly.
+
+This is not the preferred p-value for evaluating statistical significance due to multiple hypothesis testing (each row represents one hypothesis test for the respective comparison), which needs to be addressed to control the occurrence of false positive findings.
 
 - adj.P.Val:
-Adjusted p-value using the selected method
 
-In automatically generated volcano plots, user can customize several criteria:
+Adjusted p-value using the selected multiple hypothesis testing correction method.
+
+In addition to the comparison-specific statistics, the standard LIMMA analysis calculates the following statistics describing the individual categorical fixed effects included in the statistical model:
+
+- partial_R2_pct:
+
+Partial coefficient of determination (partial R²), expressed as a percentage, describing the unique contribution of the respective fixed effect after accounting for all other specified fixed effects and, where applicable, the within-sample correlation structure.
+
+For each protein, the complete model is compared against a reduced model from which the respective fixed effect has been removed. The partial R² is calculated as:
+
+partial R² = (RSS_reduced - RSS_full) / RSS_reduced
+
+where RSS represents the residual sum of squares.
+
+When within-sample correlation is modelled, generalized least-squares residual sums of squares are used. The consensus correlation estimated for the complete model is retained for the reduced models.
+
+For example, a partial_R2_pct value of 20 indicates that inclusion of the respective fixed effect reduces the residual sum of squares of the corresponding reduced model by 20%.
+
+Higher values generally indicate a stronger conditional contribution of the respective fixed effect.
+
+Note that partial R² describes the unique contribution of a factor conditional on the other factors included in the model. It does not necessarily describe the total influence of that factor on the measured abundance values, particularly when experimental factors are partially confounded.
+
+Partial R² values for individual factors are not additive and should not be summed or interpreted as a complete partitioning of the total variance.
+
+The statistic is based on unmoderated residual variances and is descriptive rather than a statistical significance measure.
+
+Factors with more levels have more model degrees of freedom and may explain more variability simply due to their greater model flexibility. Comparisons between factors should therefore also consider their number of levels and degrees of freedom.
+
+- logFC_range:
+
+Maximum estimated abundance difference between the individual levels of the respective categorical fixed effect, expressed using the same logarithm base as the input data.
+
+The statistic is calculated as the difference between the highest and lowest estimated level-specific effects, including the reference level where applicable.
+
+For a factor containing only two levels, this corresponds to the absolute estimated difference between the two levels.
+
+For factors containing more than two levels, this statistic describes the maximum estimated abundance range associated with the factor.
+
+For example, if an additional fixed effect contains three levels with estimated effects of 0, -0.4 and +0.3, the resulting logFC_range equals 0.7.
+
+For log2-transformed input data, this corresponds to an estimated maximum abundance ratio of 2^0.7, i.e. approximately 1.62.
+
+The statistic is non-negative and does not provide information about the direction of individual level-specific abundance differences. Specific contrasts between factor levels can be used to obtain signed estimates and their corresponding statistical significance.
+
+Both partial_R2_pct and logFC_range are calculated separately for the primary experimental factor and each additional categorical fixed effect included in the model.
+
+For example, for an experimental design containing the additional named factors cohort, replicate and maintenance, the R snippet generates the following columns:
+
+factor_groups.partial_R2_pct
+
+cohort.partial_R2_pct
+
+replicate.partial_R2_pct
+
+maintenance.partial_R2_pct
+
+factor_groups.logFC_range
+
+cohort.logFC_range
+
+replicate.logFC_range
+
+maintenance.logFC_range
+
+The "factor_groups" prefix refers to the primary experimental factor defined in the Experimental design field.
+
+Missing or non-estimable model coefficients may result in missing values for these statistics.
+
+An overall summary of the evaluated fixed effects is also reported in the R console, including:
+
+- Effect name and number of levels.
+- Degrees of freedom associated with the effect.
+- Number of proteins for which the effect statistics could be calculated.
+- Median partial R² (expressed as a percentage).
+- 90th percentile of partial R² (expressed as a percentage).
+- Percentage of proteins with partial R² greater than 10%.
+- Median estimated logFC range.
+- 90th percentile of the estimated logFC range.
+
+These statistics can be used to evaluate the importance of individual biological and technical factors, e.g. whether cohort, preparation batch or acquisition series contributes substantially to the observed protein abundance variability.
+
+A small unique contribution of an experimental factor does not necessarily mean that the factor has no influence on the experiment. Its influence may overlap with that of another factor included in the model.
+
+Experimental factors should not be automatically removed from the model solely based on their partial R² values, logFC ranges or the resulting number of statistically significant proteins. The experimental design and the potential confounding between biological and technical factors should also be considered.
+
+The consensus within-sample correlation associated with technical replication is reported separately in the R console, since it is not an additive fixed effect in the design matrix.
+
+In automatically generated volcano plots, the user can customize several criteria:
+
 - P-value type:
-Raw p-values or adjusted p-values, by default adjusted p-values are selected
+
+Raw p-values or adjusted p-values; by default, adjusted p-values are selected.
 
 - Zero p-value replacement:
-Number that should be used instead of zero p-value to compute -log value. If 0 is chosen, cases with zero p-value will not be plotted
+
+Number that should be used instead of zero p-value to compute the -log value. If 0 is chosen, cases with zero p-value will not be plotted.
 
 - P-value and logFC thresholds:
-Used as thresholds to determine significantly changed points
+
+Used as thresholds to determine significantly changed points. The logFC threshold must correspond to the logarithm base of the input data.
+
+For complex contrasts, the logFC threshold applies to the estimated value of the specified contrast rather than necessarily to an individual group fold change.
 
 - Annotation column:
-Column from which labels will be extracted for labelling selected points
+
+Column from which labels will be extracted for labelling selected points.
 
 - Automatic point labelling
+
 There are three main options for point labelling:
+
 --- None, manual only
-If this option is chosen, only points manually specified in the "Manual point labelling" field will be labelled. Values in this field must correspond to values in the selected annotation column
+
+If this option is chosen, only points manually specified in the "Manual point labelling" field will be labelled. Values in this field must correspond to values in the selected annotation column.
+
 --- All significant
-All significantly changed points will be annotated. User can choose to only label significantly changed points from one or both sides of the volcano plot in the "Use thresholds to label points?" selection (note: the "ignore thresholds" option has the same effect in this case as "all changed &amp; significant"). This type of labelling is compatible with manual annotation as specified in the "Manual point labelling" field.
+
+All significantly changed points will be annotated. The user can choose to only label significantly changed points from one or both sides of the volcano plot in the "Use thresholds to label points?" selection (note: the "ignore thresholds" option has the same effect in this case as "all changed &amp; significant"). This type of labelling is compatible with manual annotation as specified in the "Manual point labelling" field.
+
 --- Top N
-Top N number of points will be annotated. The way in which are points sorted is based on the "Top N ranking criteria" selection. User can also choose to only label significantly changed points from one or both sides of the volcano plot in the "Use thresholds to label points?" selection; if there are less significantly changed points than N, only these points will be annotated. This type of labelling is compatible with manual annotation as specified in the "Manual point labelling" field.
+
+Top N number of points will be annotated. The way in which points are sorted is based on the "Top N ranking criteria" selection. The user can also choose to only label significantly changed points from one or both sides of the volcano plot in the "Use thresholds to label points?" selection; if there are fewer significantly changed points than N, only these points will be annotated. This type of labelling is compatible with manual annotation as specified in the "Manual point labelling" field.
+
+When automatic image export is requested, contrast expressions used in the generated image filenames are converted into filesystem-compatible names. This is particularly relevant for complex contrasts containing characters such as division operators, multiplication operators and parentheses.
+
+The original contrast expressions are retained for the statistical evaluation.
 
 =================
 
-Used programs and tools and their respective licenses at the time of the metanode creation. Version numbers and the licenses might differ based on your local installation. Please inspect your local installation and contact us if you can not locate your local version and or license terms.
+Used programs and tools and their respective licenses at the time of the metanode creation. Version numbers and licenses might differ based on your local installation. Please inspect your local installation and contact us if you cannot locate your local version and/or license terms.
 
-KNIME nodes (The KNIME nodes consists of the following GNU GPL 3.0 License. Licence terms are available here: https://www.gnu.org/licenses/gpl.html)
-Python 3 (The Python consists of the following Python 3.6 License. Licence terms are available here: https://docs.python.org/3.6/license.html)
-R (The R consists of the following GNU General Public Licences. Licence terms are available here: https://www.r-project.org/Licenses/)
-R package limma (The limma consists of the following General Public License (GPL), version 2 license. Licence terms are available here: https://www.r-project.org/Licenses/GPL-2)
+KNIME nodes (The KNIME nodes consist of the following GNU GPL 3.0 License. License terms are available here: https://www.gnu.org/licenses/gpl.html)
 
-The metanode was created in KNIME 5.11.0 running inside the docker image (https://hub.docker.com/r/cfprot/knime/), tag 5.11.0a.
+Python 3 (Python consists of the following Python 3.6 License. License terms are available here: https://docs.python.org/3.6/license.html)
+
+R (R consists of the following GNU General Public Licenses. License terms are available here: https://www.r-project.org/Licenses/)
+
+R package limma (limma consists of the following General Public License (GPL), version 2 license. License terms are available here: https://www.r-project.org/Licenses/GPL-2)
+
+R package statmod (required for estimating within-sample correlation using duplicateCorrelation; distributed under the GNU General Public License, GPL-2 or GPL-3. More information and license terms are available here: https://cran.r-project.org/package=statmod)
+
+The metanode was created in KNIME 4.7.7 running inside the docker image (https://hub.docker.com/r/cfprot/knime/), tag 4.7.7a.
 
 =================
 
-This version of metanode is available under the GNU GPL 3.0 License, unless stated otherwise. The full version of the license terms is available at https://www.gnu.org/licenses/gpl.html.
-Version: 4.2.1 from 2026-04-07
+This version of the metanode is available under the GNU GPL 3.0 License, unless stated otherwise. The full version of the license terms is available at https://www.gnu.org/licenses/gpl.html.
+
+Version: 5.1.1 from 2026-12-21
+
 Contact person: Karolina Krystofova (karolina.krystofova@ceitec.muni.cz)
+
 More information can be found at https://github.com/OmicsWorkflows/KNIME_metanodes.</description>
     <in-ports>
         <port name="Input table">Input table containing data columns to be compared</port>

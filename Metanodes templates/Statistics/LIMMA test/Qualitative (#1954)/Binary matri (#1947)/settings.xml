@@ -8,45 +8,169 @@
     <config key="model">
         <config key="columns_to_process-982">
             <config key="columns">
-                <entry key="array-size" type="xint" value="16"/>
-                <entry key="0" type="xstring" value="PG.MaxLFQ+nclPT4_I_R1_log2"/>
-                <entry key="1" type="xstring" value="PG.MaxLFQ+nclPT4_I_R2_log2"/>
-                <entry key="2" type="xstring" value="PG.MaxLFQ+nclPT4_I_R3_log2"/>
-                <entry key="3" type="xstring" value="PG.MaxLFQ+nclPT4_I_R4_log2"/>
-                <entry key="4" type="xstring" value="PG.MaxLFQ+nclPT4_E_R1_log2"/>
-                <entry key="5" type="xstring" value="PG.MaxLFQ+nclPT4_E_R2_log2"/>
-                <entry key="6" type="xstring" value="PG.MaxLFQ+nclPT4_E_R3_log2"/>
-                <entry key="7" type="xstring" value="PG.MaxLFQ+nclPT4_E_R4_log2"/>
-                <entry key="8" type="xstring" value="PG.MaxLFQ+clPT4_I_R1_log2"/>
-                <entry key="9" type="xstring" value="PG.MaxLFQ+clPT4_I_R2_log2"/>
-                <entry key="10" type="xstring" value="PG.MaxLFQ+clPT4_I_R3_log2"/>
-                <entry key="11" type="xstring" value="PG.MaxLFQ+clPT4_I_R4_log2"/>
-                <entry key="12" type="xstring" value="PG.MaxLFQ+clPT4_E_R1_log2"/>
-                <entry key="13" type="xstring" value="PG.MaxLFQ+clPT4_E_R2_log2"/>
-                <entry key="14" type="xstring" value="PG.MaxLFQ+clPT4_E_R3_log2"/>
-                <entry key="15" type="xstring" value="PG.MaxLFQ+clPT4_E_R4_log2"/>
+                <entry key="array-size" type="xint" value="78"/>
+                <entry key="0" type="xstring" value="PG.MaxLFQ_imp+001r1_C_log2"/>
+                <entry key="1" type="xstring" value="PG.MaxLFQ_imp+001r2_C_log2"/>
+                <entry key="2" type="xstring" value="PG.MaxLFQ_imp+001r3_C_log2"/>
+                <entry key="3" type="xstring" value="PG.MaxLFQ_imp+002r1_C_log2"/>
+                <entry key="4" type="xstring" value="PG.MaxLFQ_imp+002r2_C_log2"/>
+                <entry key="5" type="xstring" value="PG.MaxLFQ_imp+002r3_C_log2"/>
+                <entry key="6" type="xstring" value="PG.MaxLFQ_imp+003r1_C_log2"/>
+                <entry key="7" type="xstring" value="PG.MaxLFQ_imp+003r2_C_log2"/>
+                <entry key="8" type="xstring" value="PG.MaxLFQ_imp+003r3_C_log2"/>
+                <entry key="9" type="xstring" value="PG.MaxLFQ_imp+004r1_C_log2"/>
+                <entry key="10" type="xstring" value="PG.MaxLFQ_imp+004r2_C_log2"/>
+                <entry key="11" type="xstring" value="PG.MaxLFQ_imp+004r3_C_log2"/>
+                <entry key="12" type="xstring" value="PG.MaxLFQ_imp+005r1_C_log2"/>
+                <entry key="13" type="xstring" value="PG.MaxLFQ_imp+005r2_C_log2"/>
+                <entry key="14" type="xstring" value="PG.MaxLFQ_imp+005r3_C_log2"/>
+                <entry key="15" type="xstring" value="PG.MaxLFQ_imp+006r1_C_log2"/>
+                <entry key="16" type="xstring" value="PG.MaxLFQ_imp+006r2_C_log2"/>
+                <entry key="17" type="xstring" value="PG.MaxLFQ_imp+006r3_C_log2"/>
+                <entry key="18" type="xstring" value="PG.MaxLFQ_imp+007r1_C_log2"/>
+                <entry key="19" type="xstring" value="PG.MaxLFQ_imp+007r2_C_log2"/>
+                <entry key="20" type="xstring" value="PG.MaxLFQ_imp+007r3_C_log2"/>
+                <entry key="21" type="xstring" value="PG.MaxLFQ_imp+008r1_C_log2"/>
+                <entry key="22" type="xstring" value="PG.MaxLFQ_imp+008r2_C_log2"/>
+                <entry key="23" type="xstring" value="PG.MaxLFQ_imp+008r3_C_log2"/>
+                <entry key="24" type="xstring" value="PG.MaxLFQ_imp+009r1_C_log2"/>
+                <entry key="25" type="xstring" value="PG.MaxLFQ_imp+009r2_C_log2"/>
+                <entry key="26" type="xstring" value="PG.MaxLFQ_imp+009r3_C_log2"/>
+                <entry key="27" type="xstring" value="PG.MaxLFQ_imp+010r1_C_log2"/>
+                <entry key="28" type="xstring" value="PG.MaxLFQ_imp+010r2_C_log2"/>
+                <entry key="29" type="xstring" value="PG.MaxLFQ_imp+010r3_C_log2"/>
+                <entry key="30" type="xstring" value="PG.MaxLFQ_imp+011r1_C_log2"/>
+                <entry key="31" type="xstring" value="PG.MaxLFQ_imp+011r2_C_log2"/>
+                <entry key="32" type="xstring" value="PG.MaxLFQ_imp+011r3_C_log2"/>
+                <entry key="33" type="xstring" value="PG.MaxLFQ_imp+012r1_C_log2"/>
+                <entry key="34" type="xstring" value="PG.MaxLFQ_imp+012r2_C_log2"/>
+                <entry key="35" type="xstring" value="PG.MaxLFQ_imp+012r3_C_log2"/>
+                <entry key="36" type="xstring" value="PG.MaxLFQ_imp+013r1_C_log2"/>
+                <entry key="37" type="xstring" value="PG.MaxLFQ_imp+013r2_C_log2"/>
+                <entry key="38" type="xstring" value="PG.MaxLFQ_imp+013r3_C_log2"/>
+                <entry key="39" type="xstring" value="PG.MaxLFQ_imp+014r1_PD_log2"/>
+                <entry key="40" type="xstring" value="PG.MaxLFQ_imp+014r2_PD_log2"/>
+                <entry key="41" type="xstring" value="PG.MaxLFQ_imp+014r3_PD_log2"/>
+                <entry key="42" type="xstring" value="PG.MaxLFQ_imp+015r1_PD_log2"/>
+                <entry key="43" type="xstring" value="PG.MaxLFQ_imp+015r2_PD_log2"/>
+                <entry key="44" type="xstring" value="PG.MaxLFQ_imp+015r3_PD_log2"/>
+                <entry key="45" type="xstring" value="PG.MaxLFQ_imp+016r1_PD_log2"/>
+                <entry key="46" type="xstring" value="PG.MaxLFQ_imp+016r2_PD_log2"/>
+                <entry key="47" type="xstring" value="PG.MaxLFQ_imp+016r3_PD_log2"/>
+                <entry key="48" type="xstring" value="PG.MaxLFQ_imp+017r1_PD_log2"/>
+                <entry key="49" type="xstring" value="PG.MaxLFQ_imp+017r2_PD_log2"/>
+                <entry key="50" type="xstring" value="PG.MaxLFQ_imp+017r3_PD_log2"/>
+                <entry key="51" type="xstring" value="PG.MaxLFQ_imp+018r1_PD_log2"/>
+                <entry key="52" type="xstring" value="PG.MaxLFQ_imp+018r2_PD_log2"/>
+                <entry key="53" type="xstring" value="PG.MaxLFQ_imp+018r3_PD_log2"/>
+                <entry key="54" type="xstring" value="PG.MaxLFQ_imp+019r1_PD_log2"/>
+                <entry key="55" type="xstring" value="PG.MaxLFQ_imp+019r2_PD_log2"/>
+                <entry key="56" type="xstring" value="PG.MaxLFQ_imp+019r3_PD_log2"/>
+                <entry key="57" type="xstring" value="PG.MaxLFQ_imp+020r1_PD_log2"/>
+                <entry key="58" type="xstring" value="PG.MaxLFQ_imp+020r2_PD_log2"/>
+                <entry key="59" type="xstring" value="PG.MaxLFQ_imp+020r3_PD_log2"/>
+                <entry key="60" type="xstring" value="PG.MaxLFQ_imp+021r1_PD_log2"/>
+                <entry key="61" type="xstring" value="PG.MaxLFQ_imp+021r2_PD_log2"/>
+                <entry key="62" type="xstring" value="PG.MaxLFQ_imp+021r3_PD_log2"/>
+                <entry key="63" type="xstring" value="PG.MaxLFQ_imp+022r1_PD_log2"/>
+                <entry key="64" type="xstring" value="PG.MaxLFQ_imp+022r2_PD_log2"/>
+                <entry key="65" type="xstring" value="PG.MaxLFQ_imp+022r3_PD_log2"/>
+                <entry key="66" type="xstring" value="PG.MaxLFQ_imp+023r1_PD_log2"/>
+                <entry key="67" type="xstring" value="PG.MaxLFQ_imp+023r2_PD_log2"/>
+                <entry key="68" type="xstring" value="PG.MaxLFQ_imp+023r3_PD_log2"/>
+                <entry key="69" type="xstring" value="PG.MaxLFQ_imp+024r1_PD_log2"/>
+                <entry key="70" type="xstring" value="PG.MaxLFQ_imp+024r2_PD_log2"/>
+                <entry key="71" type="xstring" value="PG.MaxLFQ_imp+024r3_PD_log2"/>
+                <entry key="72" type="xstring" value="PG.MaxLFQ_imp+025r1_PD_log2"/>
+                <entry key="73" type="xstring" value="PG.MaxLFQ_imp+025r2_PD_log2"/>
+                <entry key="74" type="xstring" value="PG.MaxLFQ_imp+025r3_PD_log2"/>
+                <entry key="75" type="xstring" value="PG.MaxLFQ_imp+026r1_PD_log2"/>
+                <entry key="76" type="xstring" value="PG.MaxLFQ_imp+026r2_PD_log2"/>
+                <entry key="77" type="xstring" value="PG.MaxLFQ_imp+026r3_PD_log2"/>
             </config>
             <config key="columnFilter">
                 <config key="columnFilter">
                     <entry key="filter-type" type="xstring" value="STANDARD"/>
                     <config key="included_names">
-                        <entry key="array-size" type="xint" value="16"/>
-                        <entry key="0" type="xstring" value="PG.MaxLFQ+nclPT4_I_R1_log2"/>
-                        <entry key="1" type="xstring" value="PG.MaxLFQ+nclPT4_I_R2_log2"/>
-                        <entry key="2" type="xstring" value="PG.MaxLFQ+nclPT4_I_R3_log2"/>
-                        <entry key="3" type="xstring" value="PG.MaxLFQ+nclPT4_I_R4_log2"/>
-                        <entry key="4" type="xstring" value="PG.MaxLFQ+nclPT4_E_R1_log2"/>
-                        <entry key="5" type="xstring" value="PG.MaxLFQ+nclPT4_E_R2_log2"/>
-                        <entry key="6" type="xstring" value="PG.MaxLFQ+nclPT4_E_R3_log2"/>
-                        <entry key="7" type="xstring" value="PG.MaxLFQ+nclPT4_E_R4_log2"/>
-                        <entry key="8" type="xstring" value="PG.MaxLFQ+clPT4_I_R1_log2"/>
-                        <entry key="9" type="xstring" value="PG.MaxLFQ+clPT4_I_R2_log2"/>
-                        <entry key="10" type="xstring" value="PG.MaxLFQ+clPT4_I_R3_log2"/>
-                        <entry key="11" type="xstring" value="PG.MaxLFQ+clPT4_I_R4_log2"/>
-                        <entry key="12" type="xstring" value="PG.MaxLFQ+clPT4_E_R1_log2"/>
-                        <entry key="13" type="xstring" value="PG.MaxLFQ+clPT4_E_R2_log2"/>
-                        <entry key="14" type="xstring" value="PG.MaxLFQ+clPT4_E_R3_log2"/>
-                        <entry key="15" type="xstring" value="PG.MaxLFQ+clPT4_E_R4_log2"/>
+                        <entry key="array-size" type="xint" value="78"/>
+                        <entry key="0" type="xstring" value="PG.MaxLFQ_imp+001r1_C_log2"/>
+                        <entry key="1" type="xstring" value="PG.MaxLFQ_imp+001r2_C_log2"/>
+                        <entry key="2" type="xstring" value="PG.MaxLFQ_imp+001r3_C_log2"/>
+                        <entry key="3" type="xstring" value="PG.MaxLFQ_imp+002r1_C_log2"/>
+                        <entry key="4" type="xstring" value="PG.MaxLFQ_imp+002r2_C_log2"/>
+                        <entry key="5" type="xstring" value="PG.MaxLFQ_imp+002r3_C_log2"/>
+                        <entry key="6" type="xstring" value="PG.MaxLFQ_imp+003r1_C_log2"/>
+                        <entry key="7" type="xstring" value="PG.MaxLFQ_imp+003r2_C_log2"/>
+                        <entry key="8" type="xstring" value="PG.MaxLFQ_imp+003r3_C_log2"/>
+                        <entry key="9" type="xstring" value="PG.MaxLFQ_imp+004r1_C_log2"/>
+                        <entry key="10" type="xstring" value="PG.MaxLFQ_imp+004r2_C_log2"/>
+                        <entry key="11" type="xstring" value="PG.MaxLFQ_imp+004r3_C_log2"/>
+                        <entry key="12" type="xstring" value="PG.MaxLFQ_imp+005r1_C_log2"/>
+                        <entry key="13" type="xstring" value="PG.MaxLFQ_imp+005r2_C_log2"/>
+                        <entry key="14" type="xstring" value="PG.MaxLFQ_imp+005r3_C_log2"/>
+                        <entry key="15" type="xstring" value="PG.MaxLFQ_imp+006r1_C_log2"/>
+                        <entry key="16" type="xstring" value="PG.MaxLFQ_imp+006r2_C_log2"/>
+                        <entry key="17" type="xstring" value="PG.MaxLFQ_imp+006r3_C_log2"/>
+                        <entry key="18" type="xstring" value="PG.MaxLFQ_imp+007r1_C_log2"/>
+                        <entry key="19" type="xstring" value="PG.MaxLFQ_imp+007r2_C_log2"/>
+                        <entry key="20" type="xstring" value="PG.MaxLFQ_imp+007r3_C_log2"/>
+                        <entry key="21" type="xstring" value="PG.MaxLFQ_imp+008r1_C_log2"/>
+                        <entry key="22" type="xstring" value="PG.MaxLFQ_imp+008r2_C_log2"/>
+                        <entry key="23" type="xstring" value="PG.MaxLFQ_imp+008r3_C_log2"/>
+                        <entry key="24" type="xstring" value="PG.MaxLFQ_imp+009r1_C_log2"/>
+                        <entry key="25" type="xstring" value="PG.MaxLFQ_imp+009r2_C_log2"/>
+                        <entry key="26" type="xstring" value="PG.MaxLFQ_imp+009r3_C_log2"/>
+                        <entry key="27" type="xstring" value="PG.MaxLFQ_imp+010r1_C_log2"/>
+                        <entry key="28" type="xstring" value="PG.MaxLFQ_imp+010r2_C_log2"/>
+                        <entry key="29" type="xstring" value="PG.MaxLFQ_imp+010r3_C_log2"/>
+                        <entry key="30" type="xstring" value="PG.MaxLFQ_imp+011r1_C_log2"/>
+                        <entry key="31" type="xstring" value="PG.MaxLFQ_imp+011r2_C_log2"/>
+                        <entry key="32" type="xstring" value="PG.MaxLFQ_imp+011r3_C_log2"/>
+                        <entry key="33" type="xstring" value="PG.MaxLFQ_imp+012r1_C_log2"/>
+                        <entry key="34" type="xstring" value="PG.MaxLFQ_imp+012r2_C_log2"/>
+                        <entry key="35" type="xstring" value="PG.MaxLFQ_imp+012r3_C_log2"/>
+                        <entry key="36" type="xstring" value="PG.MaxLFQ_imp+013r1_C_log2"/>
+                        <entry key="37" type="xstring" value="PG.MaxLFQ_imp+013r2_C_log2"/>
+                        <entry key="38" type="xstring" value="PG.MaxLFQ_imp+013r3_C_log2"/>
+                        <entry key="39" type="xstring" value="PG.MaxLFQ_imp+014r1_PD_log2"/>
+                        <entry key="40" type="xstring" value="PG.MaxLFQ_imp+014r2_PD_log2"/>
+                        <entry key="41" type="xstring" value="PG.MaxLFQ_imp+014r3_PD_log2"/>
+                        <entry key="42" type="xstring" value="PG.MaxLFQ_imp+015r1_PD_log2"/>
+                        <entry key="43" type="xstring" value="PG.MaxLFQ_imp+015r2_PD_log2"/>
+                        <entry key="44" type="xstring" value="PG.MaxLFQ_imp+015r3_PD_log2"/>
+                        <entry key="45" type="xstring" value="PG.MaxLFQ_imp+016r1_PD_log2"/>
+                        <entry key="46" type="xstring" value="PG.MaxLFQ_imp+016r2_PD_log2"/>
+                        <entry key="47" type="xstring" value="PG.MaxLFQ_imp+016r3_PD_log2"/>
+                        <entry key="48" type="xstring" value="PG.MaxLFQ_imp+017r1_PD_log2"/>
+                        <entry key="49" type="xstring" value="PG.MaxLFQ_imp+017r2_PD_log2"/>
+                        <entry key="50" type="xstring" value="PG.MaxLFQ_imp+017r3_PD_log2"/>
+                        <entry key="51" type="xstring" value="PG.MaxLFQ_imp+018r1_PD_log2"/>
+                        <entry key="52" type="xstring" value="PG.MaxLFQ_imp+018r2_PD_log2"/>
+                        <entry key="53" type="xstring" value="PG.MaxLFQ_imp+018r3_PD_log2"/>
+                        <entry key="54" type="xstring" value="PG.MaxLFQ_imp+019r1_PD_log2"/>
+                        <entry key="55" type="xstring" value="PG.MaxLFQ_imp+019r2_PD_log2"/>
+                        <entry key="56" type="xstring" value="PG.MaxLFQ_imp+019r3_PD_log2"/>
+                        <entry key="57" type="xstring" value="PG.MaxLFQ_imp+020r1_PD_log2"/>
+                        <entry key="58" type="xstring" value="PG.MaxLFQ_imp+020r2_PD_log2"/>
+                        <entry key="59" type="xstring" value="PG.MaxLFQ_imp+020r3_PD_log2"/>
+                        <entry key="60" type="xstring" value="PG.MaxLFQ_imp+021r1_PD_log2"/>
+                        <entry key="61" type="xstring" value="PG.MaxLFQ_imp+021r2_PD_log2"/>
+                        <entry key="62" type="xstring" value="PG.MaxLFQ_imp+021r3_PD_log2"/>
+                        <entry key="63" type="xstring" value="PG.MaxLFQ_imp+022r1_PD_log2"/>
+                        <entry key="64" type="xstring" value="PG.MaxLFQ_imp+022r2_PD_log2"/>
+                        <entry key="65" type="xstring" value="PG.MaxLFQ_imp+022r3_PD_log2"/>
+                        <entry key="66" type="xstring" value="PG.MaxLFQ_imp+023r1_PD_log2"/>
+                        <entry key="67" type="xstring" value="PG.MaxLFQ_imp+023r2_PD_log2"/>
+                        <entry key="68" type="xstring" value="PG.MaxLFQ_imp+023r3_PD_log2"/>
+                        <entry key="69" type="xstring" value="PG.MaxLFQ_imp+024r1_PD_log2"/>
+                        <entry key="70" type="xstring" value="PG.MaxLFQ_imp+024r2_PD_log2"/>
+                        <entry key="71" type="xstring" value="PG.MaxLFQ_imp+024r3_PD_log2"/>
+                        <entry key="72" type="xstring" value="PG.MaxLFQ_imp+025r1_PD_log2"/>
+                        <entry key="73" type="xstring" value="PG.MaxLFQ_imp+025r2_PD_log2"/>
+                        <entry key="74" type="xstring" value="PG.MaxLFQ_imp+025r3_PD_log2"/>
+                        <entry key="75" type="xstring" value="PG.MaxLFQ_imp+026r1_PD_log2"/>
+                        <entry key="76" type="xstring" value="PG.MaxLFQ_imp+026r2_PD_log2"/>
+                        <entry key="77" type="xstring" value="PG.MaxLFQ_imp+026r3_PD_log2"/>
                     </config>
                     <config key="excluded_names">
                         <entry key="array-size" type="xint" value="0"/>
@@ -87,10 +211,10 @@
             <entry key="string" type="xstring" value="limma_design flow variable"/>
         </config>
         <config key="biol_repl_summary-988">
-            <entry key="boolean" type="xboolean" value="false"/>
+            <entry key="boolean" type="xboolean" value="true"/>
         </config>
         <config key="biol_replicates-989">
-            <entry key="string" type="xstring" value="none"/>
+            <entry key="string" type="xstring" value="biological_sample_ids flow variable"/>
         </config>
         <config key="filter_rows-990">
             <config key="variable_value">
@@ -126,6 +250,12 @@
             <config key="design-987">
                 <config key="string">
                     <entry key="used_variable" type="xstring" value="limma_design"/>
+                    <entry key="exposed_variable" type="xstring" isnull="true" value=""/>
+                </config>
+            </config>
+            <config key="biol_replicates-989">
+                <config key="string">
+                    <entry key="used_variable" type="xstring" value="biological_sample_ids"/>
                     <entry key="exposed_variable" type="xstring" isnull="true" value=""/>
                 </config>
             </config>

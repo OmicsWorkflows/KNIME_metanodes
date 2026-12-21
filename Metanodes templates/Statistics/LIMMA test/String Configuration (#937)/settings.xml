@@ -11,8 +11,8 @@
         </config>
         <entry key="hideInDialog" type="xboolean" value="false"/>
         <entry key="parameterName" type="xstring" value="limma_design"/>
-        <entry key="label" type="xstring" value="LIMMA design"/>
-        <entry key="description" type="xstring" value="Provide design for LIMMA test - order of columns based on sample type"/>
+        <entry key="label" type="xstring" value="LIMMA design (experimental groups)"/>
+        <entry key="description" type="xstring" value="Provide design for LIMMA test to identify the experimental condition of each measurement - order of columns based on sample type."/>
         <entry key="required" type="xboolean" value="true"/>
         <entry key="flowVariableName" type="xstring" value="limma_design"/>
         <entry key="regex" type="xstring" value=""/>
