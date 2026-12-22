@@ -50,9 +50,12 @@ html.qc-restoring-scroll{overflow-anchor:none;scroll-behavior:auto}
 /* v0.3.1.8 — zoom controls stay with their graph; independent two-axis viewports. */
 .matrix-frame{position:relative;max-width:100%;border:1px solid #dce3e9;border-radius:6px;background:#fff;min-width:0}.matrix-local-toolbar{position:sticky;top:var(--sticky-offset,12px);z-index:5;display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:6px 8px;background:#f8fafc;border-bottom:1px solid #dce3e9;border-radius:6px 6px 0 0}.matrix-local-toolbar button{margin:0;padding:4px 8px;font-size:12px;line-height:1.35}.matrix-local-zoom-status{font-size:12px;color:#18283a;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}.matrix-local-hint{margin-left:auto;font-size:11px;color:#53677a}.matrix-preview{max-width:100%;overflow:auto;max-height:min(70vh,760px);scrollbar-gutter:stable;overscroll-behavior-x:contain;user-select:none;position:relative}.matrix-preview canvas{cursor:crosshair;user-select:none;-webkit-user-drag:none}.matrix-preview.can-pan canvas{cursor:grab}.matrix-preview.is-panning canvas{cursor:grabbing}.matrix-preview:focus-visible{outline:2px solid #2878b5;outline-offset:-2px}@media print{.matrix-local-toolbar{display:none}.matrix-preview{height:auto!important;max-height:none;overflow:visible}}
  .matrix-run-status{flex-basis:100%;font-size:13px;font-weight:600;white-space:normal}.matrix-run-status.pairwise-error{color:#a62323}
-</style><script>/*__PLOTLY__*/</script></head><body><main><h1 id="report-top">Normalization tests — QC comparison</h1><p class="muted">Offline report · quantitative matrices and analysis settings retained separately · plots created from precomputed statistics as you scroll or select a figure. · Report v0.3.1.16 (settings collapsed by default)</p>
-<details id="overview-section"><summary>All datasets / methods / subsets — summary</summary><div id="overview" class="scroll"></div></details>
-<div class="controls settings-closed" id="controls"><div class="settings-rail"><button id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-body" title="Hover anywhere on the settings bar to preview; click to pin">Settings ▸</button><span id="settings-brief" class="muted" title="Hover to show settings"></span><button id="settings-pin" type="button" aria-pressed="false">Pin settings</button></div><div id="settings-body" inert><div class="control-line"><label>Subset <select id="scope"></select></label><label>View <select id="view"><option value="scroll" selected>Continuous report</option><option value="single">Single plot</option></select></label><label id="metric-control" hidden>Plot <select id="metric"></select></label><label id="jump-control">Jump to <select id="jump"></select></label><label>Panels <select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div><div class="selection-grid" id="selectors"></div><div class="control-line"><label><input id="common" type="checkbox" checked> Default common sample order (first panel)</label><label><input id="lock" type="checkbox" checked> Shared axes where comparable</label><label><input id="group-strips" type="checkbox" checked> Default heatmap group strips</label><label id="original-control"><input id="original" type="checkbox" checked> Include existing figures</label></div><div id="section-actions"><button type="button" id="expand-all">Expand all plots</button><button type="button" id="collapse-all">Collapse all plots</button></div><div class="preferences-bar"><label><input id="prefs-remember" type="checkbox" checked> Remember settings in this browser</label><button id="prefs-save" type="button">Save settings (JSON)</button><button id="prefs-load" type="button">Load settings (JSON)</button><input id="prefs-file" type="file" accept=".json,application/json" hidden><button id="prefs-reset" type="button">Reset viewer settings</button><span id="prefs-status" class="prefs-status" role="status" aria-live="polite"></span></div><p class="muted" id="note"></p></div></div><details id="settings-section"><summary>Selected datasets — completeness, sample mapping and settings</summary><div id="panel-info" class="comparison-grid"></div></details><div id="panels"></div><details id="limitations-section"><summary>Interpretation and limitations</summary><p>Finite values are valid, including zero on the assumed log scale. Scope completeness excludes rows with no valid values within that scope; input completeness retains them. Jaccard uses the union of detected features; Phi includes joint absence within the scope feature universe. Pearson uses pairwise complete observations (minimum 3). Undefined coefficients are blank. Group colours are consistent across the report. Interactive heatmap group strips follow the actual sample order; the colour range is shared per metric across selected panels. Automatic scaling can use all cells (default for Pearson, including diagonal) or off-diagonal cells across all selected panels. Clustering, labels and dendrograms are configurable per heatmap. Density colour is relative within each plot, based on a smoothed 2D histogram, not an absolute cross-panel density. Manual clipping changes colours only, not values. Group keys and clickable legends are HTML elements outside the exported Plotly PNG. Common ordering uses the selected reference panel's sample order, restricted to each panel's sample names; extra names are appended. Optional diagonal identity tiles are categorical overlays on finite unit self-similarities only; quantitative colours, clustering, TSV and hover retain the original data. Shared-count and difference diagonals remain numerical. Intensity units may differ between datasets and normalization methods. Abundance deciles are independently assigned within each dataset/method/scope using observed medians; the same features are used across group curves within a panel, but bins need not represent the same features across panels. No technical replicate aggregation or statistical testing is performed. Exported row keys may be generated by KNIME and must not be assumed to identify the same features across matrices. Existing PNGs are unchanged and may have different axes or clustering from the interactive plots.</p></details></main><aside id="section-nav" class="section-nav" aria-label="Report navigation"><button class="nav-rail" id="nav-toggle" type="button" aria-controls="nav-drawer" aria-expanded="false" title="Hover to preview; click to pin navigation">Sections ☰</button><nav id="nav-drawer" class="nav-drawer" aria-label="Jump to report section" hidden><div class="nav-head"><strong>Report sections</strong><button id="nav-pin" type="button" aria-pressed="false">Pin</button><button id="nav-close" type="button" aria-label="Hide navigation">×</button></div><p class="nav-caption">Jump to a section to open it. ▸ collapsed · ▾ expanded</p><div class="nav-bulk" id="nav-bulk"><button id="nav-expand" type="button">Expand all plots</button><button id="nav-collapse" type="button">Collapse all plots</button></div><div class="nav-list" id="nav-list"></div></nav></aside>
+
+/* Portable report view and plain-text comments */
+.report-comment{margin:6px 0 12px;padding:8px 11px}.report-comment summary{overflow-wrap:anywhere;white-space:normal}.report-comment summary .comment-preview{font-weight:400;color:#53677a;margin-left:6px}.report-comment textarea{display:block;box-sizing:border-box;width:100%;min-height:74px;margin:9px 0 4px;resize:vertical;font:inherit;padding:8px;border:1px solid #b5c5d3;border-radius:4px;background:white;color:#18283a}.report-comment .comment-hint{font-size:11px;color:#53677a;margin:5px 0}.shared-view-status{font-size:11px;white-space:nowrap;color:#53677a;max-width:min(32vw,350px);overflow:hidden;text-overflow:ellipsis}.shared-view-status[data-state=dirty]{color:#986000}.shared-view-status[data-state=error]{color:#a4161a}.shared-view-status[data-state=saved]{color:#26724c}#shared-view-save{white-space:nowrap}#shared-view-recover[hidden]{display:none!important}.shared-view-help{font-size:12px;color:#53677a;flex-basis:100%}.shared-view-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;flex-basis:100%}.shared-view-actions button{margin:0}.shared-view-actions [hidden]{display:none!important}@media(max-width:850px){.settings-rail{flex-wrap:wrap}.settings-rail #settings-brief{flex:1 1 40%;max-width:none}.shared-view-status{white-space:normal}}@media print{.report-comment textarea{display:none}.report-comment .comment-hint{display:none}.report-comment[open] .comment-print{display:block!important}}
+</style><script>/*__PLOTLY__*/</script></head><body><main><h1 id="report-top">Normalization tests — QC comparison</h1><p class="muted">Offline report · quantitative matrices and analysis settings retained separately · plots created from precomputed statistics as you scroll or select a figure. · Report v0.3.1.17</p>
+<div id="general-comment"></div><details id="overview-section"><summary>All datasets / methods / subsets — summary</summary><div id="overview" class="scroll"></div></details>
+<div class="controls settings-closed" id="controls"><div class="settings-rail"><button id="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-body" title="Hover anywhere on the settings bar to preview; click to pin">Settings ▸</button><span id="settings-brief" class="muted" title="Hover to show settings"></span><span id="shared-view-status" class="shared-view-status" role="status" aria-live="polite">Loading view…</span><button id="shared-view-save" type="button" disabled title="Save settings and comments with this report">Save report view</button><button id="settings-pin" type="button" aria-pressed="false">Pin settings</button></div><div id="settings-body" inert><div class="control-line"><label>Subset <select id="scope"></select></label><label>View <select id="view"><option value="scroll" selected>Continuous report</option><option value="single">Single plot</option></select></label><label id="metric-control" hidden>Plot <select id="metric"></select></label><label id="jump-control">Jump to <select id="jump"></select></label><label>Panels <select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div><div class="selection-grid" id="selectors"></div><div class="control-line"><label><input id="common" type="checkbox" checked> Default common sample order (first panel)</label><label><input id="lock" type="checkbox" checked> Shared axes where comparable</label><label><input id="group-strips" type="checkbox" checked> Default heatmap group strips</label><label id="original-control"><input id="original" type="checkbox" checked> Include existing figures</label></div><div id="section-actions"><button type="button" id="expand-all">Expand all plots</button><button type="button" id="collapse-all">Collapse all plots</button></div><div class="preferences-bar"><label><input id="prefs-remember" type="checkbox" checked> Remember settings in this browser</label><button id="prefs-save" type="button">Save settings (JSON)</button><button id="prefs-load" type="button">Load settings (JSON)</button><input id="prefs-file" type="file" accept=".json,application/json" hidden><button id="prefs-reset" type="button">Reset viewer settings</button><span id="prefs-status" class="prefs-status" role="status" aria-live="polite"></span><div class="shared-view-actions"><button id="shared-view-download" type="button">Download report view file</button><button id="shared-view-load" type="button">Load report view file</button><input id="shared-view-file" type="file" accept=".js" hidden><button id="shared-view-recover" type="button" hidden>Recover local draft</button><span id="shared-view-detail" class="shared-view-help" role="status"></span><span class="shared-view-help">Save report view stores all committed plotting settings and comments in a companion file beside this report. Choose the report folder; other computers load that file automatically. If direct saving is blocked, copy the downloaded companion into that folder. Browser-only preferences and JSON exports remain available.</span></div></div><p class="muted" id="note"></p></div></div><details id="settings-section"><summary>Selected datasets — completeness, sample mapping and settings</summary><div id="panel-info" class="comparison-grid"></div></details><div id="panels"></div><details id="limitations-section"><summary>Interpretation and limitations</summary><p>Finite values are valid, including zero on the assumed log scale. Scope completeness excludes rows with no valid values within that scope; input completeness retains them. Jaccard uses the union of detected features; Phi includes joint absence within the scope feature universe. Pearson uses pairwise complete observations (minimum 3). Undefined coefficients are blank. Group colours are consistent across the report. Interactive heatmap group strips follow the actual sample order; the colour range is shared per metric across selected panels. Automatic scaling can use all cells (default for Pearson, including diagonal) or off-diagonal cells across all selected panels. Clustering, labels and dendrograms are configurable per heatmap. Density colour is relative within each plot, based on a smoothed 2D histogram, not an absolute cross-panel density. Manual clipping changes colours only, not values. Group keys and clickable legends are HTML elements outside the exported Plotly PNG. Common ordering uses the selected reference panel's sample order, restricted to each panel's sample names; extra names are appended. Optional diagonal identity tiles are categorical overlays on finite unit self-similarities only; quantitative colours, clustering, TSV and hover retain the original data. Shared-count and difference diagonals remain numerical. Intensity units may differ between datasets and normalization methods. Abundance deciles are independently assigned within each dataset/method/scope using observed medians; the same features are used across group curves within a panel, but bins need not represent the same features across panels. No technical replicate aggregation or statistical testing is performed. Exported row keys may be generated by KNIME and must not be assumed to identify the same features across matrices. Existing PNGs are unchanged and may have different axes or clustering from the interactive plots.</p></details></main><aside id="section-nav" class="section-nav" aria-label="Report navigation"><button class="nav-rail" id="nav-toggle" type="button" aria-controls="nav-drawer" aria-expanded="false" title="Hover to preview; click to pin navigation">Sections ☰</button><nav id="nav-drawer" class="nav-drawer" aria-label="Jump to report section" hidden><div class="nav-head"><strong>Report sections</strong><button id="nav-pin" type="button" aria-pressed="false">Pin</button><button id="nav-close" type="button" aria-label="Hide navigation">×</button></div><p class="nav-caption">Jump to a section to open it. ▸ collapsed · ▾ expanded</p><div class="nav-bulk" id="nav-bulk"><button id="nav-expand" type="button">Expand all plots</button><button id="nav-collapse" type="button">Collapse all plots</button></div><div class="nav-list" id="nav-list"></div></nav></aside>
 <script type="application/json" id="data">__REPORT_DATA__</script><script>
 'use strict';
 const R=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
@@ -344,6 +347,25 @@ function k(r){return JSON.stringify([r.dataset,r.method])}
 $('overview').append(table(['Dataset','Method','Scope','Samples','Features present','Input rows','Scope completeness','Input completeness','Complete features'],R.map(r=>[r.dataset,r.method_label,r.subset,r.n_samples,r.n,r.n_input,pct(r.completeness),pct(r.completeness_input),r.n_complete])));
 options($('scope'),Array.from(new Set(R.map(r=>r.subset))).map(x=>[x,x]));options($('metric'),metrics);
 let choices=[];
+const reportComments=Object.create(null), openCommentKeys=new Set();
+const commentLimit=12000;
+function commentBlock(key,title='Comment'){
+  const d=el('details');d.className='metric-help report-comment';d.dataset.commentKey=key;d.open=openCommentKeys.has(key);
+  const summary=el('summary',title),preview=el('span');preview.className='comment-preview';summary.append(preview);
+  const input=el('textarea');input.maxLength=commentLimit;input.placeholder='Add observations or interpretation…';input.setAttribute('aria-label',title);input.value=reportComments[key]||'';
+  const hint=el('p','Save report view to keep this comment with the report on other computers.');hint.className='comment-hint';
+  const printable=el('p');printable.className='comment-print';printable.style.display='none';printable.style.whiteSpace='pre-wrap';
+  function refresh(){let text=input.value.trim().replace(/\s+/g,' ');preview.textContent=text?' · '+text.slice(0,120)+(text.length>120?'…':''):' · Add comment';printable.textContent=input.value}
+  input.addEventListener('input',()=>{if(input.value.trim())reportComments[key]=input.value;else delete reportComments[key];refresh();schedulePrefs()});
+  d.addEventListener('toggle',()=>{if(d.isConnected){if(d.open)openCommentKeys.add(key);else openCommentKeys.delete(key)}});
+  refresh();d.append(summary,input,hint,printable);return d
+}
+function refreshStaticComments(){
+  $('general-comment').replaceChildren(commentBlock('@general','General report comment'));
+  for(const [id,title] of [['overview-section','Overview comment'],['settings-section','Dataset and settings comment'],['limitations-section','Interpretation comment']]){
+    let parent=$(id);parent.querySelector(':scope > .report-comment')?.remove();parent.querySelector(':scope > summary').after(commentBlock('@'+id,title))
+  }
+}
 let settingsPinned=false,settingsHover=false,settingsSuppressed=false;
 function settingsVisibility(){let c=$('controls'),open=settingsPinned||(!settingsSuppressed&&settingsHover);c.classList.toggle('settings-closed',!settingsPinned);c.classList.toggle('settings-preview',!settingsPinned&&open);$('settings-toggle').setAttribute('aria-expanded',String(open));$('settings-toggle').textContent=open?'Settings ▾':'Settings ▸';$('settings-pin').textContent=settingsPinned?'Hide settings':'Pin settings';$('settings-pin').setAttribute('aria-pressed',String(settingsPinned));$('settings-body').inert=!open;updateOffset()}
 function hideSettings(){settingsPinned=false;settingsHover=false;settingsSuppressed=true;settingsVisibility()}
@@ -467,7 +489,7 @@ function render(request,preferredMetric,savedAnchor){
     let section=el('details');section.className='metric-section';section.id='section-'+mi;section.dataset.metric=metric;section.open=single||!collapsedMetrics.has(metric);
     let measured=heights.get(metric);if(measured&&section.open){section.style.boxSizing='border-box';section.style.minHeight=measured.section+'px'}
     let header=el('summary');let hint=el('span');hint.className='section-state';let shown=el('span','Collapse');shown.className='state-open';let hidden=el('span','Expand');hidden.className='state-closed';hint.append(shown,hidden);header.append(el('h2',title),hint);section.append(header);
-    let body=el('div');body.className='metric-body';let note=el('p',metricNote(metric));note.className='muted note';body.append(note,helpBlock(metric));if(heatMetrics.includes(metric))body.append(heatControls(metric,rs,section));let ec=extraControls(metric,rs);if(ec)body.append(ec);let grid=el('div');grid.className='comparison-grid';body.append(grid);section.append(body);
+    let body=el('div');body.className='metric-body';let note=el('p',metricNote(metric));note.className='muted note';body.append(note,helpBlock(metric),commentBlock('metric:'+metric));if(heatMetrics.includes(metric))body.append(heatControls(metric,rs,section));let ec=extraControls(metric,rs);if(ec)body.append(ec);let grid=el('div');grid.className='comparison-grid';body.append(grid);section.append(body);
     if(partial){let wasHelpOpen=previous.querySelector('.metric-help')?.open;if(wasHelpOpen)body.querySelector('.metric-help').open=true;disposeMetric(previous);previous.replaceWith(section)}else $('panels').append(section);
     let tasks=new Map(),settled=0;
     const localObserver=typeof IntersectionObserver==='function'&&!single?new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting&&section.isConnected&&section.open&&tasks.has(e.target)){let task=tasks.get(e.target);tasks.delete(e.target);localObserver.unobserve(e.target);task()}})},{rootMargin:'300px 0px'}):null;section._qcObserver=localObserver;
@@ -613,6 +635,7 @@ const prefKey=prefType+'.v'+prefVersion+':'+location.href.split('#')[0].split('?
 const prefSelects=['scope','view','metric','n'], prefChecks=['common','lock','group-strips','original'];
 const prefDetails=['overview-section','settings-section','limitations-section'];
 const knownMetrics=new Set(metrics.map(x=>x[0]));
+const validCommentKeys=new Set(['@general','@overview-section','@settings-section','@limitations-section',...metrics.map(x=>'metric:'+x[0])]);
 const copyPref=x=>JSON.parse(JSON.stringify(x));
 const isPrefObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const ownPref=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
@@ -682,22 +705,137 @@ let prefsTimer=null,prefsReady=false,prefsStorageOK=true,prefsLast='',prefsMessa
 function prefStatus(message,error=false){const e=$('prefs-status');e.textContent=message;e.classList.toggle('error',error)}
 function saveLocalPrefs(){
   if(!prefsReady)return;
+  updateSharedStatus();
   try{
     let remember=$('prefs-remember').checked;
-    const payload=JSON.stringify({remember,settings:remember?capturePrefs():null});
+    const payload=JSON.stringify({remember,reportId,baseRevision:sharedRevision,dirty:sharedBaseline!==null&&viewSignature(reportView())!==sharedBaseline,settings:remember?capturePrefs():null,comments:remember?captureComments():{},recoverableDraft:remember?recoverableDraft:null});
     if(payload!==prefsLast){localStorage.setItem(prefKey,payload);prefsLast=payload;}
     prefsStorageOK=true;
-    if(!prefsMessage)prefStatus(remember?'Settings remembered for this report in this browser. Use JSON to transfer them.':'Automatic saving off. Use Save settings (JSON) for a portable copy.');
-  }catch(e){prefsStorageOK=false;prefStatus('Browser storage is unavailable or full. Use Save settings (JSON) and Load settings (JSON).',true)}
+    if(!prefsMessage)prefStatus(remember?'Local draft remembered. Use Save report view to share settings and comments with other PCs.':'Browser-only draft saving is off. Save report view remains available.');
+  }catch(e){prefsStorageOK=false;prefStatus('Browser storage is unavailable or full. Use Save report view to store settings and comments.',true)}
 }
 function schedulePrefs(){if(!prefsReady)return;clearTimeout(prefsTimer);prefsTimer=setTimeout(saveLocalPrefs,180)}
 function applyPrefs(p){let anchor=captureScrollAnchor();let warnings=restorePrefs(p);makePanels(anchor);settingsVisibility();navVisibility();schedulePrefs();return warnings}
-function bootPrefs(){
-  let restored=false;
-  try{const raw=localStorage.getItem(prefKey);if(raw){const cached=JSON.parse(raw);$('prefs-remember').checked=cached.remember!==false;if(cached.remember!==false&&cached.settings){restorePrefs(cached.settings);/* Older reports saved the formerly expanded default automatically. Reset only the pin state once; keep all other settings. */if(cached.settings.settingsPinPreferenceVersion!==1)settingsPinned=defaultPrefs.settingsPinned;restored=true;}}}catch(e){prefsStorageOK=false;prefStatus('Saved settings could not be read. Defaults used; JSON save/load remains available.',true)}
-  makePanels();settingsVisibility();navVisibility();prefsReady=true;
-  saveLocalPrefs();if(restored&&prefsStorageOK)prefStatus('Previously saved settings restored for this report.');
+/* Report-scoped portable snapshot. A classic companion script is used because
+   file:// fetch of a neighboring JSON file is blocked in many browsers. */
+const sharedType='NormalizationReport.sharedView', sharedVersion=1;
+const sharedPrefix='window.__normalizationReportViewRegister(', sharedSuffix=');\n';
+const reportFilename=(()=>{try{return decodeURIComponent(location.pathname.split('/').pop())||'normalization_report.html'}catch{return 'normalization_report.html'}})();
+const companionFilename=reportFilename+'.view.js';
+const reportId=(()=>{let s=$('data').textContent,h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return s.length.toString(36)+'-'+(h>>>0).toString(16)})();
+let sharedRevision=null,sharedBaseline=null,localBaseline=null,recoverableDraft=null,sharedBusy=false,sharedNotice='',sharedNoticeState='';
+const maxSharedBytes=16*1024*1024;
+function captureComments(){return Object.fromEntries([...validCommentKeys].filter(k=>typeof reportComments[k]==='string'&&reportComments[k].trim()).map(k=>[k,reportComments[k]]))}
+function restoreComments(c){for(const k of Object.keys(reportComments))delete reportComments[k];if(isPrefObject(c))for(const k of validCommentKeys)if(typeof c[k]==='string'&&c[k].trim())reportComments[k]=c[k].slice(0,commentLimit);refreshStaticComments()}
+function reportView(){return {settings:capturePrefs(),comments:captureComments()}}
+function viewSignature(v){ // Ignore object insertion order for stable dirty detection.
+  function sort(x){if(Array.isArray(x))return x.map(sort);if(isPrefObject(x))return Object.fromEntries(Object.keys(x).sort().map(k=>[k,sort(x[k])]));return x}
+  return JSON.stringify(sort(v))
 }
+function snapshotView(){return {type:sharedType,version:sharedVersion,reportId,revision:new Date().toISOString()+'-'+Math.random().toString(36).slice(2,10),savedAt:new Date().toISOString(),...reportView()}}
+function validateShared(s){if(!isPrefObject(s)||s.type!==sharedType||s.version!==sharedVersion||!isPrefObject(s.settings)||s.settings.type!==prefType||s.settings.version!==prefVersion||!isPrefObject(s.comments)||typeof s.revision!=='string'||s.revision.length>100)throw Error('Not a supported report view file.');if(s.reportId!==reportId)throw Error('This view belongs to a different or regenerated report.');return s}
+function encodeShared(s){return sharedPrefix+JSON.stringify(s).replace(/[<>&\u2028\u2029]/g,ch=>'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0'))+sharedSuffix}
+function decodeShared(text){if(!text.startsWith(sharedPrefix)||!text.endsWith(sharedSuffix))throw Error('Not a supported report view companion.');return validateShared(JSON.parse(text.slice(sharedPrefix.length,-sharedSuffix.length)))}
+function setSharedNotice(msg,state=''){sharedNotice=msg;sharedNoticeState=state;updateSharedStatus()}
+function updateSharedStatus(){
+  if(!prefsReady)return;
+  const e=$('shared-view-status'),current=viewSignature(reportView()),dirty=current!==(sharedBaseline??localBaseline);
+  let label=sharedNotice||(dirty?'Unsaved view':sharedBaseline!==null?'Shared view saved':'Local view');
+  let state=sharedNotice?sharedNoticeState:dirty?'dirty':sharedBaseline!==null?'saved':'';
+  if(dirty&&state==='saved'){label='Unsaved view';state='dirty'}
+  e.textContent=label;e.dataset.state=state;e.title=label+' · '+companionFilename;const detail=$('shared-view-detail');detail.textContent=label+' · '+companionFilename;detail.style.color=state==='error'?'#a4161a':'';
+  $('shared-view-recover').hidden=!recoverableDraft;
+}
+function rememberShared(s){sharedRevision=s.revision;sharedBaseline=viewSignature({settings:s.settings,comments:s.comments});recoverableDraft=null}
+function loadSharedCompanion(){
+  return new Promise(resolve=>{
+    let value=null,done=false;const script=document.createElement('script');
+    window.__normalizationReportViewRegister=s=>{value=s};
+    const finish=(found)=>{if(done)return;done=true;clearTimeout(timer);script.remove();delete window.__normalizationReportViewRegister;resolve({found,value})};
+    script.onload=()=>finish(true);script.onerror=()=>finish(false);
+    const timer=setTimeout(()=>finish(false),8000);
+    script.async=true;script.src=encodeURIComponent(companionFilename);document.head.append(script)
+  })
+}
+async function chooseReportFolder(){
+  // User selects the containing folder, not an arbitrary destination. Verify
+  // that the report is present before creating or replacing the companion.
+  const dir=await window.showDirectoryPicker({mode:'readwrite',id:'normalization-report-view'});
+  await dir.getFileHandle(reportFilename,{create:false});
+  return dir
+}
+function downloadSharedView(){const encoded=encodeShared(snapshotView());if(new Blob([encoded]).size>maxSharedBytes){setSharedNotice('Report view is too large to save','error');return}saveExportBlob(new Blob([encoded],{type:'text/javascript;charset=utf-8'}),companionFilename);setSharedNotice('Downloaded — copy beside report','dirty')}
+async function saveSharedView(){
+  if(sharedBusy)return;
+  const snap=snapshotView(),encoded=encodeShared(snap);
+  if(new Blob([encoded]).size>maxSharedBytes){setSharedNotice('Report view is too large to save','error');return}
+  sharedBusy=true;$('shared-view-save').disabled=true;
+  try{
+    if(typeof window.showDirectoryPicker!=='function')throw Error('Direct folder access is not available in this browser.');
+    const dir=await chooseReportFolder();
+    let handle=null,existing=null;
+    try{handle=await dir.getFileHandle(companionFilename,{create:false});const f=await handle.getFile();if(f.size>maxSharedBytes)throw Error('Existing view is too large.');if(f.size)existing=decodeShared(await f.text())}
+    catch(e){if(e.name!=='NotFoundError')throw e}
+    // Avoid overwriting changes saved by somebody else since this report opened.
+    if(existing&&existing.revision!==sharedRevision){setSharedNotice('Another saved view exists — reopen report before saving','error');return}
+    if(!handle)handle=await dir.getFileHandle(companionFilename,{create:true});
+    const writable=await handle.createWritable();try{await writable.write(encoded);await writable.close()}catch(e){try{await writable.abort()}catch{}throw e}
+    rememberShared(snap);setSharedNotice('Shared view saved','saved');saveLocalPrefs();
+  }catch(e){
+    if(e.name==='AbortError'){setSharedNotice('Save cancelled','');return}
+    // A report-side script contains only state. The offline download fallback
+    // must be copied manually beside the HTML, using the exact filename.
+    if(e.message==='This view belongs to a different or regenerated report.'||e.message==='Not a supported report view companion.'||e.message==='Not a supported report view file.'||e.message==='Existing view is too large.'){setSharedNotice(e.message+' No file overwritten.','error');return}
+    const ok=window.confirm('Could not save directly to the report folder. Download '+companionFilename+' instead? Copy it next to '+reportFilename+' with this exact name. If a companion already exists, preserve any changes made by colleagues before replacing it.');
+    if(ok){saveExportBlob(new Blob([encoded],{type:'text/javascript;charset=utf-8'}),companionFilename);setSharedNotice('Downloaded — copy beside report','dirty')}
+    else setSharedNotice('View not saved to report folder','error')
+  }finally{sharedBusy=false;$('shared-view-save').disabled=false}
+}
+function validLocalDraft(d){return isPrefObject(d)&&isPrefObject(d.settings)&&d.settings.type===prefType&&d.settings.version===prefVersion&&isPrefObject(d.comments)}
+function loadViewIntoReport(s){restoreComments(s.comments);const warnings=applyPrefs(s.settings);return warnings}
+async function bootPrefs(){
+  let cached=null,restored=false;
+  try{const raw=localStorage.getItem(prefKey);if(raw){cached=JSON.parse(raw);$('prefs-remember').checked=cached.remember!==false;if(cached.reportId&&cached.reportId!==reportId)cached=null}}
+  catch(e){prefsStorageOK=false}
+  const result=await loadSharedCompanion();
+  let shared=null;
+  if(result.found){try{shared=validateShared(result.value)}catch(e){sharedNotice=e.message;sharedNoticeState='error'}}
+  try{
+    if(shared){
+      restorePrefs(shared.settings);restoreComments(shared.comments);sharedRevision=shared.revision;
+      if(cached?.remember!==false&&cached?.reportId===reportId){
+        const draft={settings:cached.settings,comments:cached.comments||{}};
+        if(validLocalDraft(draft)&&(cached.dirty===true||cached.baseRevision===shared.revision)&&viewSignature(draft)!==viewSignature({settings:shared.settings,comments:shared.comments}))recoverableDraft=draft;
+        else if(validLocalDraft(cached.recoverableDraft))recoverableDraft=cached.recoverableDraft;
+      }
+    }else if(cached&&cached.remember!==false&&cached.settings){
+      restorePrefs(cached.settings);
+      if(cached.settings.settingsPinPreferenceVersion!==1)settingsPinned=defaultPrefs.settingsPinned;
+      restoreComments(cached.comments);restored=true;
+      if(validLocalDraft(cached.recoverableDraft))recoverableDraft=cached.recoverableDraft;
+    }else refreshStaticComments();
+  }catch(e){shared=null;sharedRevision=null;sharedNotice='Saved view could not be restored; defaults used';sharedNoticeState='error';restorePrefs(defaultPrefs);restoreComments({})}
+  makePanels();settingsVisibility();navVisibility();prefsReady=true;
+  localBaseline=viewSignature(reportView());
+  if(shared){sharedBaseline=localBaseline;sharedNotice='Shared view loaded';sharedNoticeState='saved'}
+  $('shared-view-save').disabled=false;saveLocalPrefs();
+  if(shared)prefStatus('Shared settings and comments loaded from the report folder.');
+  else if(restored&&prefsStorageOK)prefStatus('Browser-local settings restored. Save report view to share them.');
+}
+$('shared-view-save').addEventListener('click',saveSharedView);
+$('shared-view-download').addEventListener('click',downloadSharedView);
+$('shared-view-load').addEventListener('click',()=>$('shared-view-file').click());
+$('shared-view-file').addEventListener('change',async()=>{
+  const input=$('shared-view-file'),file=input.files[0];input.value='';if(!file)return;
+  try{if(file.size>maxSharedBytes)throw Error('Report view file is too large.');const s=decodeShared(await file.text());
+    if(!window.confirm('Replace current view settings and comments with the selected report view?'))return;
+    loadViewIntoReport(s);rememberShared(s);sharedBaseline=viewSignature(reportView());setSharedNotice('View loaded — save to report folder','dirty');saveLocalPrefs()
+  }catch(e){setSharedNotice(e.message,'error')}
+});
+$('shared-view-recover').addEventListener('click',()=>{
+  if(!recoverableDraft||!window.confirm('Recover the previous browser-local draft? This replaces the current settings and comments until you save or reopen the report.'))return;
+  const d=recoverableDraft;recoverableDraft=null;loadViewIntoReport(d);setSharedNotice('Local draft recovered — not shared','dirty');saveLocalPrefs()
+});
 $('prefs-remember').addEventListener('change',()=>{prefsMessage='';prefsLast='';saveLocalPrefs()});
 $('prefs-save').addEventListener('click',()=>{try{saveExportBlob(new Blob([JSON.stringify(capturePrefs(),null,2)+'\n'],{type:'application/json'}),'normalization_report_settings.json');prefsMessage='Settings JSON exported.';prefStatus(prefsMessage)}catch(e){prefsMessage='';prefStatus('Unable to export settings: '+e.message,true)}});
 $('prefs-load').addEventListener('click',()=>$('prefs-file').click());
