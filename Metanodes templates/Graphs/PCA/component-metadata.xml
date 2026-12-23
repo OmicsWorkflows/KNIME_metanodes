@@ -2,7 +2,7 @@
 <component-metadata content-type="text/plain" xmlns="http://www.knime.org/core/node/workflow/metadata/v1.0">
     <author>knimeuser</author>
     <created>2026-03-17T10:31:46.542+01:00</created>
-    <last-modified>2026-10-22T17:06:54.992+02:00</last-modified>
+    <last-modified>2026-12-23T23:25:13.923+01:00</last-modified>
     <description>Metanode use principle component analysis (PCA) to data dimension reduction. It could be used to identify outliers and clusters and for description and vizualization of variables relations.
 
 Metanode creates PCA plot on selected columns by default, using n rows with the most variable values in individual columns (default n=500). Most variable rows are considered based on the standard deviation (SD).
@@ -38,7 +38,7 @@ The metanode was created in KNIME 5.11.0 running inside the docker image (https:
 =================
 
 This version of metanode is available under the GNU GPL 3.0 License, unless stated otherwise. The full version of the license terms is available at https://www.gnu.org/licenses/gpl.html.
-Version: 3.3.1 from 2026-10-22
+Version: 3.3.2 from 2026-12-23
 Contact person: Karolina Krystofova (karolina.krystofova@ceitec.muni.cz)
 More information can be found at https://github.com/OmicsWorkflows/KNIME_metanodes</description>
     <in-ports>
