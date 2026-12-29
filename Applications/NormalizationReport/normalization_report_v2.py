@@ -170,52 +170,9 @@ def resolve_figures(root, record):
 
 
 def prepare_matrix_loaders(root, records, enabled=True):
-    """Create lazy, offline-compatible classic JS wrappers of existing NPZs.
-    These contain compressed bytes only; they are not embedded in the HTML.
-    One wrapper per matrix/checksum, reused across subsets and report rebuilds.
-    """
-    seen = {}
+    """Use original compressed NPZ files; never generate executable wrappers."""
     for r in records:
         r.pop('matrix_loader', None)
-        rel = r.get('matrix')
-        digest = r.get('matrix_sha256')
-        if not enabled or not rel or not digest:
-            continue
-        key = (rel, digest)
-        if key not in seen:
-            seen[key] = None
-            src = root / rel
-            if not src.is_file():
-                continue
-            if src.resolve().parent != (root / 'matrices').resolve():
-                raise ValueError('Unexpected matrix path: ' + str(rel))
-            if len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest):
-                raise ValueError('Invalid matrix checksum')
-            dest = src.with_name(src.stem + '.' + digest + '.npz.js')
-            if not dest.is_file():
-                tmp = dest.with_suffix('.tmp')
-                h = hashlib.sha256()
-                try:
-                    with src.open('rb') as f, tmp.open('w', encoding='ascii') as out:
-                        out.write('window.__normalizationMatrixRegister(' + json.dumps(digest) + ',[\n')
-                        first = True
-                        for block in iter(lambda: f.read(3 * 256 * 1024), b''):
-                            h.update(block)
-                            if not first:
-                                out.write(',\n')
-                            first = False
-                            out.write('"' + base64.b64encode(block).decode('ascii') + '"')
-                        out.write('\n]);\n')
-                    if h.hexdigest() != digest:
-                        warnings.warn('Matrix differs from captured checksum: ' + str(src))
-                        continue
-                    tmp.replace(dest)
-                finally:
-                    if tmp.exists():
-                        tmp.unlink()
-            seen[key] = quote(dest.relative_to(root).as_posix(), safe='/')
-        if seen[key]:
-            r['matrix_loader'] = seen[key]
 
 
 def order_report_records(records):
