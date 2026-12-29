@@ -50,7 +50,13 @@ def main():
         assert build_comparison_report(d).is_file()
         assert not list((Path(d)/'matrices').glob('*.npz.js'))
         assert '"matrix_loader":' not in (Path(d)/'normalization_report.html').read_text()
+        import re
+        html=(Path(d)/'normalization_report.html').read_text()
+        blocks=re.findall(r'<script type="application/octet-stream" id="npz-([^"]+)">([^<]+)</script>',html)
+        assert len(blocks)==1
+        assert base64.b64decode(blocks[0][1])==(Path(d)/r['matrix']).read_bytes()
         build_comparison_report(d,prepare_browser_matrices=False)
+        assert 'id="npz-'+blocks[0][0]+'"' not in (Path(d)/'normalization_report.html').read_text()
     print('All numerical and export smoke tests passed.')
 
 if __name__=='__main__':main()

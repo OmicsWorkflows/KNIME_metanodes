@@ -221,10 +221,25 @@ def build_comparison_report(output_dir, prepare_browser_matrices=True):
         r.setdefault('clustering', {}).update(profile_clusterings(r))
         r['completeness_input']=r['n_valid']/(r['n_input']*r['n_samples']) if r['n_input'] and r['n_samples'] else None
     prepare_matrix_loaders(root, records, enabled=prepare_browser_matrices)
+    # Embed each compressed matrix once, outside the report fingerprint payload.
+    embedded = []
+    seen = set()
+    if prepare_browser_matrices:
+        for r in records:
+            rel = r.get('matrix')
+            if not rel or rel in seen:
+                continue
+            if not re.fullmatch(r'matrices/[a-f0-9]{20}\.npz', rel):
+                raise ValueError('Invalid matrix path: '+str(rel))
+            data = (root / rel).read_bytes()
+            if r.get('matrix_sha256') and hashlib.sha256(data).hexdigest() != r['matrix_sha256']:
+                raise ValueError('Matrix checksum mismatch: '+rel)
+            seen.add(rel)
+            embedded.append('<script type="application/octet-stream" id="npz-'+Path(rel).name+'">'+base64.b64encode(data).decode('ascii')+'</script>')
     # Escape script delimiters even if user-defined names contain HTML.
     payload=json.dumps(records,ensure_ascii=True,allow_nan=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     template=Path(__file__).with_name('report_template.html').read_text(encoding='utf-8')
-    html=template.replace('/*__PLOTLY__*/',get_plotlyjs(),1).replace('__REPORT_DATA__',payload,1)
+    html=template.replace('/*__PLOTLY__*/',get_plotlyjs(),1).replace('__EMBEDDED_MATRICES__','\n'.join(embedded),1).replace('__REPORT_DATA__',payload,1)
     out=root/'normalization_report.html'; temp=root/'normalization_report.tmp'
     temp.write_text(html,encoding='utf-8'); temp.replace(out)
     return out
