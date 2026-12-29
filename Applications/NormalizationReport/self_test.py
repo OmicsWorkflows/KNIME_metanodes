@@ -48,17 +48,15 @@ def main():
         assert r['schema_version']==3
         assert hashlib.sha256((Path(d)/r['matrix']).read_bytes()).hexdigest()==r['matrix_sha256']
         assert build_comparison_report(d).is_file()
-        loaders=list((Path(d)/'matrices').glob('*.npz.js'))
-        assert len(loaders)==1
-        text=loaders[0].read_text()
-        data=json.loads(text[text.index('['):text.rindex(']')+1])
-        restored=b''.join(base64.b64decode(x) for x in data)
-        assert restored==(Path(d)/r['matrix']).read_bytes()
-        before=loaders[0].stat().st_mtime_ns
-        build_comparison_report(d)
-        assert before==loaders[0].stat().st_mtime_ns
-        build_comparison_report(d,prepare_browser_matrices=False)
+        assert not list((Path(d)/'matrices').glob('*.npz.js'))
         assert '"matrix_loader":' not in (Path(d)/'normalization_report.html').read_text()
+        import re
+        html=(Path(d)/'normalization_report.html').read_text()
+        blocks=re.findall(r'<script type="application/octet-stream" id="npz-([^"]+)">([^<]+)</script>',html)
+        assert len(blocks)==1
+        assert base64.b64decode(blocks[0][1])==(Path(d)/r['matrix']).read_bytes()
+        build_comparison_report(d,prepare_browser_matrices=False)
+        assert 'id="npz-'+blocks[0][0]+'"' not in (Path(d)/'normalization_report.html').read_text()
     print('All numerical and export smoke tests passed.')
 
 if __name__=='__main__':main()

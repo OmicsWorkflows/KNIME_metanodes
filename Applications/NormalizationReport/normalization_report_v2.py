@@ -170,52 +170,9 @@ def resolve_figures(root, record):
 
 
 def prepare_matrix_loaders(root, records, enabled=True):
-    """Create lazy, offline-compatible classic JS wrappers of existing NPZs.
-    These contain compressed bytes only; they are not embedded in the HTML.
-    One wrapper per matrix/checksum, reused across subsets and report rebuilds.
-    """
-    seen = {}
+    """Use original compressed NPZ files; never generate executable wrappers."""
     for r in records:
         r.pop('matrix_loader', None)
-        rel = r.get('matrix')
-        digest = r.get('matrix_sha256')
-        if not enabled or not rel or not digest:
-            continue
-        key = (rel, digest)
-        if key not in seen:
-            seen[key] = None
-            src = root / rel
-            if not src.is_file():
-                continue
-            if src.resolve().parent != (root / 'matrices').resolve():
-                raise ValueError('Unexpected matrix path: ' + str(rel))
-            if len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest):
-                raise ValueError('Invalid matrix checksum')
-            dest = src.with_name(src.stem + '.' + digest + '.npz.js')
-            if not dest.is_file():
-                tmp = dest.with_suffix('.tmp')
-                h = hashlib.sha256()
-                try:
-                    with src.open('rb') as f, tmp.open('w', encoding='ascii') as out:
-                        out.write('window.__normalizationMatrixRegister(' + json.dumps(digest) + ',[\n')
-                        first = True
-                        for block in iter(lambda: f.read(3 * 256 * 1024), b''):
-                            h.update(block)
-                            if not first:
-                                out.write(',\n')
-                            first = False
-                            out.write('"' + base64.b64encode(block).decode('ascii') + '"')
-                        out.write('\n]);\n')
-                    if h.hexdigest() != digest:
-                        warnings.warn('Matrix differs from captured checksum: ' + str(src))
-                        continue
-                    tmp.replace(dest)
-                finally:
-                    if tmp.exists():
-                        tmp.unlink()
-            seen[key] = quote(dest.relative_to(root).as_posix(), safe='/')
-        if seen[key]:
-            r['matrix_loader'] = seen[key]
 
 
 def order_report_records(records):
@@ -264,10 +221,25 @@ def build_comparison_report(output_dir, prepare_browser_matrices=True):
         r.setdefault('clustering', {}).update(profile_clusterings(r))
         r['completeness_input']=r['n_valid']/(r['n_input']*r['n_samples']) if r['n_input'] and r['n_samples'] else None
     prepare_matrix_loaders(root, records, enabled=prepare_browser_matrices)
+    # Embed each compressed matrix once, outside the report fingerprint payload.
+    embedded = []
+    seen = set()
+    if prepare_browser_matrices:
+        for r in records:
+            rel = r.get('matrix')
+            if not rel or rel in seen:
+                continue
+            if not re.fullmatch(r'matrices/[a-f0-9]{20}\.npz', rel):
+                raise ValueError('Invalid matrix path: '+str(rel))
+            data = (root / rel).read_bytes()
+            if r.get('matrix_sha256') and hashlib.sha256(data).hexdigest() != r['matrix_sha256']:
+                raise ValueError('Matrix checksum mismatch: '+rel)
+            seen.add(rel)
+            embedded.append('<script type="application/octet-stream" id="npz-'+Path(rel).name+'">'+base64.b64encode(data).decode('ascii')+'</script>')
     # Escape script delimiters even if user-defined names contain HTML.
     payload=json.dumps(records,ensure_ascii=True,allow_nan=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     template=Path(__file__).with_name('report_template.html').read_text(encoding='utf-8')
-    html=template.replace('/*__PLOTLY__*/',get_plotlyjs(),1).replace('__REPORT_DATA__',payload,1)
+    html=template.replace('/*__PLOTLY__*/',get_plotlyjs(),1).replace('__EMBEDDED_MATRICES__','\n'.join(embedded),1).replace('__REPORT_DATA__',payload,1)
     out=root/'normalization_report.html'; temp=root/'normalization_report.tmp'
     temp.write_text(html,encoding='utf-8'); temp.replace(out)
     return out
