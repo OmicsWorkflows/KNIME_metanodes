@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component-metadata content-type="text/plain" xmlns="http://www.knime.org/core/node/workflow/metadata/v1.0">
+    <author>knimeuser</author>
+    <created>2026-12-30T15:48:07.259+01:00</created>
+    <last-modified>2026-12-30T15:51:51.450+01:00</last-modified>
+    <description>The metanode creates a hierarchically clustered heatmap (clustermap) of pairwise correlation coefficients for selected columns. The central part consists of a heatmap displaying correlation coefficients for each pair of columns. Hierarchical clustering is performed on the correlation profiles, so columns with similar correlation patterns across all selected columns tend to cluster together.
+
+You can select the type of correlation coefficient to be computed.
+
+Correlation coefficients can be displayed using different colormaps to highlight the differences. The colormap center (i.e. the value represented by the central color of the selected colormap) can be manually specified. Otherwise, the color scale is determined automatically based on the minimum and maximum correlation coefficients. Available colormaps can be checked here: https://matplotlib.org/stable/users/explain/colors/colormaps.html.
+
+Hierarchical clustering has two settings:
+
+- **Distance metric** – defines how the distance between two correlation profiles is calculated, e.g. Euclidean or cityblock (Manhattan) distance. See https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.pdist.html for more details.
+
+- **Linkage method** – defines how distances between clusters are calculated during hierarchical clustering, e.g. complete or average linkage. See https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html for more details.
+
+**Note:** Any required data preprocessing (e.g. transformation, normalization or filtering) should be performed prior to using the metanode. Undefined correlation coefficients resulting from constant values or insufficient overlap between columns may prevent hierarchical clustering.
+
+=================
+
+Used programs and tools and their respective licenses at the time of metanode creation or update. Version numbers and licenses might differ depending on your local installation. Please inspect your local installation and contact us if you cannot locate your local version or license terms.
+
+- KNIME Analytics Platform (GNU GPL 3.0 with additional permissions; license terms are available here: https://www.knime.com/knime-license)
+- Python 3 (Python Software Foundation License; license terms are available here: https://docs.python.org/3/license.html)
+- Python package seaborn (BSD 3-Clause License; license terms are available here: https://opensource.org/licenses/BSD-3-Clause)
+- Python package Matplotlib (Matplotlib License, based on the Python Software Foundation License; license terms are available here: https://matplotlib.org/stable/project/license.html)
+- Python package pandas (BSD 3-Clause License; license terms are available here: https://opensource.org/licenses/BSD-3-Clause)
+- Python package NumPy (BSD 3-Clause License; license terms are available here: https://numpy.org/doc/stable/license.html)
+- Python package SciPy (BSD 3-Clause License; license terms are available here: https://scipy.org/)
+
+The metanode was originally created in KNIME 4.7.7 running inside the Docker image (https://hub.docker.com/r/cfprot/knime/), tag 4.7.7a.
+
+The metanode was subsequently updated for KNIME 5.11.0 (Docker image tag 5.11.0a), using the modern Python integration and the Python View node.
+
+=================
+
+This version of the metanode is available under the GNU GPL 3.0 License, unless stated otherwise. The full version of the license terms is available at https://www.gnu.org/licenses/gpl.html.
+
+Version: 2.0.0 from 2026-12-30
+
+Contact person: David Potesil (david.potesil@ceitec.muni.cz)
+
+More information can be found at https://github.com/OmicsWorkflows/KNIME_metanodes</description>
+    <in-ports>
+        <port name="Input data">Input table containing columns to be selected for visualization</port>
+    </in-ports>
+    <out-ports>
+        <port name="Correlation coefficient clustermap">Clustermap of correlation coefficients</port>
+    </out-ports>
+</component-metadata>

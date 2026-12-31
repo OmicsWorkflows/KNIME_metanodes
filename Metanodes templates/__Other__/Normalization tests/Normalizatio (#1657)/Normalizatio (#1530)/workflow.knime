@@ -22,7 +22,7 @@
         <entry key="borderSize" type="xint" value="0"/>
         <entry key="borderColor" type="xint" value="16777215"/>
         <entry key="defFontSize" type="xint" value="10"/>
-        <entry key="annotation-version" type="xint" value="20151123"/>
+        <entry key="annotation-version" type="xint" value="20230412"/>
         <config key="styles"/>
     </config>
     <entry key="customDescription" type="xstring" isnull="true" value=""/>
@@ -40,7 +40,7 @@
                     <entry key="array-size" type="xint" value="4"/>
                     <entry key="0" type="xint" value="724"/>
                     <entry key="1" type="xint" value="537"/>
-                    <entry key="2" type="xint" value="116"/>
+                    <entry key="2" type="xint" value="122"/>
                     <entry key="3" type="xint" value="97"/>
                 </config>
             </config>
@@ -56,7 +56,7 @@
                     <entry key="array-size" type="xint" value="4"/>
                     <entry key="0" type="xint" value="724"/>
                     <entry key="1" type="xint" value="677"/>
-                    <entry key="2" type="xint" value="116"/>
+                    <entry key="2" type="xint" value="151"/>
                     <entry key="3" type="xint" value="97"/>
                 </config>
             </config>
@@ -72,7 +72,7 @@
                     <entry key="array-size" type="xint" value="4"/>
                     <entry key="0" type="xint" value="724"/>
                     <entry key="1" type="xint" value="817"/>
-                    <entry key="2" type="xint" value="116"/>
+                    <entry key="2" type="xint" value="151"/>
                     <entry key="3" type="xint" value="97"/>
                 </config>
             </config>
@@ -88,8 +88,8 @@
                     <entry key="array-size" type="xint" value="4"/>
                     <entry key="0" type="xint" value="1205"/>
                     <entry key="1" type="xint" value="397"/>
-                    <entry key="2" type="xint" value="139"/>
-                    <entry key="3" type="xint" value="80"/>
+                    <entry key="2" type="xint" value="103"/>
+                    <entry key="3" type="xint" value="97"/>
                 </config>
             </config>
         </config>
@@ -104,8 +104,8 @@
                     <entry key="array-size" type="xint" value="4"/>
                     <entry key="0" type="xint" value="224"/>
                     <entry key="1" type="xint" value="397"/>
-                    <entry key="2" type="xint" value="150"/>
-                    <entry key="3" type="xint" value="80"/>
+                    <entry key="2" type="xint" value="112"/>
+                    <entry key="3" type="xint" value="97"/>
                 </config>
             </config>
         </config>
@@ -120,7 +120,7 @@
                     <entry key="array-size" type="xint" value="4"/>
                     <entry key="0" type="xint" value="665"/>
                     <entry key="1" type="xint" value="977"/>
-                    <entry key="2" type="xint" value="122"/>
+                    <entry key="2" type="xint" value="168"/>
                     <entry key="3" type="xint" value="97"/>
                 </config>
             </config>
@@ -136,7 +136,7 @@
                     <entry key="array-size" type="xint" value="4"/>
                     <entry key="0" type="xint" value="784"/>
                     <entry key="1" type="xint" value="977"/>
-                    <entry key="2" type="xint" value="116"/>
+                    <entry key="2" type="xint" value="161"/>
                     <entry key="3" type="xint" value="97"/>
                 </config>
             </config>
