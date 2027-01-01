@@ -1,3 +1,5 @@
+> Current viewer: v0.4.3. The KNIME integration instructions below remain valid; the prototype-specific UI limits and feature list are historical. See CHANGELOG_0.4.3.md for current behavior.
+
 # v0.4.0 prototype — KNIME integration
 Use a separate branch from the original input table. Select annotation columns with a Column Filter (exclude all quantitative columns); preserve RowIDs. Configure the filter using an optional component column selection. Connect the run-directory flow variable `path` from the existing run initialization, outside loops. Always execute the export, including with zero selected columns (removes stale annotation export). Ensure the final report builder #1755 depends on completion of this branch via a flow-variable connection/merge. Do not change the existing quantitative capture or legacy figure branches.
 
