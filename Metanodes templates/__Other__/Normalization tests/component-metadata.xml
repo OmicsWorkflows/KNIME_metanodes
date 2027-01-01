@@ -2,7 +2,7 @@
 <component-metadata content-type="text/plain" xmlns="http://www.knime.org/core/node/workflow/metadata/v1.0">
     <author>knimeuser</author>
     <created>2026-12-31T15:55:22.403+01:00</created>
-    <last-modified>2026-12-31T16:00:44.740+01:00</last-modified>
+    <last-modified>2027-01-01T10:12:20.321+01:00</last-modified>
     <description>NORMALIZATION TESTS AND QUANTITATIVE DATA QUALITY ASSESSMENT
 
 The metanode enables comprehensive quantitative data quality assessment and comparison of different normalization methods applied to selected quantitative datasets. Its main purpose is to assist with the selection of appropriate data processing parameters and to provide insight into quantitative reproducibility, sample relationships, intensity distributions, quantification completeness and missing-value patterns prior to further data processing and statistical evaluation.
@@ -85,6 +85,18 @@ The HTML report can be opened locally in a compatible web browser without requir
 An optional report name can be specified in the metanode configuration. It is used in the main report heading and browser tab title, allowing easier identification of multiple simultaneously opened reports. If left empty, the default report title is retained.
 
 The report can optionally be opened automatically in the default web browser of the KNIME execution environment after successful generation. This requires an available graphical browser session.
+
+=================
+
+FEATURE SELECTION AND FEATURE-SPECIFIC DIAGNOSTICS
+
+Optional annotation columns, such as protein identifiers, gene names or peptide sequences, can be included in the HTML report. Features can be searched and filtered by annotation values, selected individually or in batches, and stored as named selections for subsequent inspection.
+
+The selected features can be compared across datasets, normalization methods and sample subsets using individual quantitative profiles, box plots, feature heatmaps and most of the standard quality control diagnostics, including PCA, similarity heatmaps, completeness and UpSet plots. Selected features can also be highlighted or evaluated separately in detailed MA and scatter plots.
+
+Plot settings can be inherited from the whole-dataset diagnostics or adjusted independently. Feature selections and associated visualization settings can be saved with the report view. Selected annotations and quantitative values can be exported as TSV files.
+
+Feature-specific analyses require quantitative matrix export and are linked using KNIME RowIDs. Feature selection within the report does not modify the original quantitative data.
 
 =================
 
@@ -431,13 +443,13 @@ When quantitative matrix export is enabled, the metanode additionally exports qu
 
 The exported matrices contain quantitative values, sample names and KNIME row identifiers.
 
-The quantitative matrices enable interactive scatter and MA plots and can also be used for subsequent analyses independently of the original KNIME workflow execution.
+The quantitative matrices enable interactive scatter and MA plots, selected-feature diagnostics and feature-specific quantitative profiles, and can also be used for subsequent analyses independently of the original KNIME workflow execution. Optional feature annotations are exported separately and embedded in the HTML report.
 
 KNIME row identifiers should not be assumed to represent stable biological feature identifiers across independently processed datasets.
 
 During HTML report generation, compressed NPZ matrices are embedded as non-executable data in the HTML file. The original NPZ files are retained for independent analysis and manual loading if needed. Embedding increases the HTML file size, but avoids dependence on browser access to external matrix files. Matrix decoding is performed on demand.
 
-Most report diagnostics do not require quantitative matrix export. However, the interactive scatter and MA plot functionality is unavailable without access to the corresponding quantitative matrices.
+Most whole-dataset report diagnostics do not require quantitative matrix export. However, interactive scatter and MA plots and selected-feature quantitative diagnostics require access to the corresponding quantitative matrices.
 
 =================
 
@@ -458,18 +470,19 @@ Depending on the selected settings, the report directory contains:
 - Interactive HTML report.
 - Structured diagnostic records stored in the .report_records subfolder.
 - Compressed quantitative matrices stored in the matrices subfolder.
-- Optional shared report view file (normalization_report.html.view.json), containing saved visualization settings and comments.
+- Optional compressed feature annotation file (feature_annotations.json.gz).
+- Optional shared report view file (normalization_report.html.view.json), containing saved visualization settings, feature selections and comments.
 - Optional legacy PNG figures.
 
 The complete run-specific output folder should be retained when moving or sharing the report to preserve access to all interactive functionality, external quantitative matrices and original figures.
 
-The HTML report itself may contain the underlying quantitative matrices. The HTML report, exported NPZ files, diagnostic records and saved comments should therefore be handled according to the applicable data sharing and confidentiality requirements.
+The HTML report itself may contain the underlying quantitative matrices and feature annotations. The HTML report, exported NPZ files, annotation files, diagnostic records and saved views should therefore be handled according to the applicable data sharing and confidentiality requirements.
 
 =================
 
 SAVING AND SHARING REPORT VIEWS
 
-The Save report view action stores committed visualization settings and general and section-specific comments in a data-only JSON file named normalization_report.html.view.json. Direct saving and automatic loading depend on browser support and authorized folder access. If direct saving is unavailable, the viewer offers a download after confirmation. Copy the downloaded file next to the HTML report using the exact filename, and consider backing up an existing view file before replacing it. On browsers that cannot automatically access the adjacent JSON file, use Load report view (JSON). Browser-local persistence is separate from the shared file and does not synchronize changes between computers. Shared files are not executable scripts; simultaneous edits are not automatically merged.
+The Save report view action stores committed visualization settings, feature selections and general and section-specific comments in a data-only JSON file named normalization_report.html.view.json. Direct saving and automatic loading depend on browser support and authorized folder access. If direct saving is unavailable, the viewer offers a download after confirmation. Copy the downloaded file next to the HTML report using the exact filename, and consider backing up an existing view file before replacing it. On browsers that cannot automatically access the adjacent JSON file, use Load report view (JSON). Browser-local persistence is separate from the shared file and does not synchronize changes between computers. Shared files are not executable scripts; simultaneous edits are not automatically merged.
 
 The HTML report can be regenerated from previously exported diagnostic data without recalculating the normalization methods or regenerating the original figures, for example after updating the HTML report template.
 
@@ -507,8 +520,8 @@ The reporting functionality requires NumPy, pandas, SciPy and Plotly. No additio
 
 The Python and R execution environments can be specified in the metanode configuration. If the R Home parameter is left empty, the default R Home is automatically resolved using the R executable available through the execution environment's PATH (R RHOME). An explicitly specified R Home takes precedence over automatic detection. The resolved R Home is passed to the downstream R nodes. R may still be required for normalization methods, data preparation and legacy figure generation, even though no additional R packages are required specifically for HTML report generation.
 
-Reporting Python module version: 0.3.1.23.
-HTML report template version: 0.3.1.24.
+Reporting package version: 0.4.3.
+HTML report template version: 0.4.3.
 
 =================
 
@@ -580,7 +593,7 @@ Third-party software and libraries retain their respective licenses.
 
 The full version of the GNU General Public License version 3 is available at https://www.gnu.org/licenses/gpl-3.0.html.
 
-Version: 2.2.1 from 2026-12-31
+Version: 2.3.1 from 2027-01-01
 
 Contact person: Karolina Krystofova (karolina.krystofova@ceitec.muni.cz)
 
@@ -588,5 +601,7 @@ Contact person: Karolina Krystofova (karolina.krystofova@ceitec.muni.cz)
     <in-ports>
         <port name="Input data">Data frame containing values before normalization</port>
     </in-ports>
-    <out-ports/>
+    <out-ports>
+        <port name="Port 1"/>
+    </out-ports>
 </component-metadata>

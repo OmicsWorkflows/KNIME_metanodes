@@ -236,6 +236,9 @@ def build_comparison_report(output_dir, prepare_browser_matrices=True):
                 raise ValueError('Matrix checksum mismatch: '+rel)
             seen.add(rel)
             embedded.append('<script type="application/octet-stream" id="npz-'+Path(rel).name+'">'+base64.b64encode(data).decode('ascii')+'</script>')
+    annotation_path = root / 'feature_annotations.json.gz'
+    if annotation_path.is_file():
+        embedded.append('<script type="application/octet-stream" id="feature-annotations">'+base64.b64encode(annotation_path.read_bytes()).decode('ascii')+'</script>')
     # Escape script delimiters even if user-defined names contain HTML.
     payload=json.dumps(records,ensure_ascii=True,allow_nan=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     template=Path(__file__).with_name('report_template.html').read_text(encoding='utf-8')
